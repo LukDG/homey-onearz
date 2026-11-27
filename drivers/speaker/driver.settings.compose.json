@@ -1,0 +1,109 @@
+[
+  {
+    "type": "group",
+    "label": {
+      "en": "Connection",
+      "nl": "Verbinding",
+      "de": "Verbindung",
+      "fr": "Connexion",
+      "it": "Connessione",
+      "sv": "Anslutning",
+      "no": "Tilkobling",
+      "es": "Conexión",
+      "da": "Forbindelse",
+      "ru": "Подключение",
+      "pl": "Połączenie",
+      "ko": "연결",
+      "ar": "الاتصال"
+    },
+    "children": [
+      {
+        "id": "ip",
+        "type": "text",
+        "label": {
+          "en": "IP address",
+          "nl": "IP-adres",
+          "de": "IP-Adresse",
+          "fr": "Adresse IP",
+          "it": "Indirizzo IP",
+          "sv": "IP-adress",
+          "no": "IP-adresse",
+          "es": "Dirección IP",
+          "da": "IP-adresse",
+          "ru": "IP-адрес",
+          "pl": "Adres IP",
+          "ko": "IP 주소",
+          "ar": "عنوان IP"
+        },
+        "value": "",
+        "hint": {
+          "en": "Found automatically via UPnP. When the speaker gets a new address it is updated by itself.",
+          "nl": "Automatisch gevonden via UPnP. Krijgt de speaker een nieuw adres, dan wordt dit vanzelf bijgewerkt.",
+          "de": "Wird automatisch über UPnP gefunden. Erhält der Lautsprecher eine neue Adresse, wird sie von selbst aktualisiert.",
+          "fr": "Trouvée automatiquement via UPnP. Si l'enceinte obtient une nouvelle adresse, elle est mise à jour automatiquement.",
+          "it": "Trovato automaticamente tramite UPnP. Se l'altoparlante riceve un nuovo indirizzo, viene aggiornato da solo.",
+          "sv": "Hittas automatiskt via UPnP. Får högtalaren en ny adress uppdateras den av sig själv.",
+          "no": "Finnes automatisk via UPnP. Får høyttaleren en ny adresse, oppdateres den av seg selv.",
+          "es": "Se encuentra automáticamente mediante UPnP. Si el altavoz obtiene una nueva dirección, se actualiza sola.",
+          "da": "Findes automatisk via UPnP. Får højttaleren en ny adresse, opdateres den af sig selv.",
+          "ru": "Определяется автоматически через UPnP. Если колонка получит новый адрес, он обновится сам.",
+          "pl": "Wykrywany automatycznie przez UPnP. Gdy głośnik otrzyma nowy adres, zostanie on zaktualizowany automatycznie.",
+          "ko": "UPnP로 자동으로 찾습니다. 스피커가 새 주소를 받으면 자동으로 업데이트됩니다.",
+          "ar": "يُعثر عليه تلقائيًا عبر UPnP. وإذا حصل مكبر الصوت على عنوان جديد فسيُحدَّث تلقائيًا."
+        }
+      },
+      {
+        "id": "poll_interval",
+        "type": "number",
+        "label": {
+          "en": "Refresh every (seconds)",
+          "nl": "Vernieuwen elke (seconden)",
+          "de": "Aktualisieren alle (Sekunden)",
+          "fr": "Actualiser toutes les (secondes)",
+          "it": "Aggiorna ogni (secondi)",
+          "sv": "Uppdatera var (sekunder)",
+          "no": "Oppdater hvert (sekunder)",
+          "es": "Actualizar cada (segundos)",
+          "da": "Opdater hvert (sekunder)",
+          "ru": "Обновлять каждые (секунд)",
+          "pl": "Odświeżaj co (sekundy)",
+          "ko": "새로고침 간격(초)",
+          "ar": "التحديث كل (ثوانٍ)"
+        },
+        "value": 5,
+        "min": 2,
+        "max": 60,
+        "units": {
+          "en": "s",
+          "nl": "s",
+          "de": "s",
+          "fr": "s",
+          "it": "s",
+          "sv": "s",
+          "no": "s",
+          "es": "s",
+          "da": "s",
+          "ru": "s",
+          "pl": "s",
+          "ko": "s",
+          "ar": "s"
+        },
+        "hint": {
+          "en": "How often Homey asks the speaker what it is doing.",
+          "nl": "Hoe vaak Homey de speaker vraagt wat hij aan het doen is.",
+          "de": "Wie oft Homey den Lautsprecher fragt, was er gerade tut.",
+          "fr": "À quelle fréquence Homey demande à l'enceinte ce qu'elle fait.",
+          "it": "Ogni quanto Homey chiede all'altoparlante cosa sta facendo.",
+          "sv": "Hur ofta Homey frågar högtalaren vad den gör.",
+          "no": "Hvor ofte Homey spør høyttaleren hva den gjør.",
+          "es": "Con qué frecuencia Homey pregunta al altavoz qué está haciendo.",
+          "da": "Hvor ofte Homey spørger højttaleren, hvad den laver.",
+          "ru": "Как часто Homey спрашивает колонку, что она делает.",
+          "pl": "Jak często Homey pyta głośnik, co robi.",
+          "ko": "Homey가 스피커 상태를 확인하는 주기입니다.",
+          "ar": "عدد مرات سؤال Homey لمكبر الصوت عمّا يفعله."
+        }
+      }
+    ]
+  }
+]

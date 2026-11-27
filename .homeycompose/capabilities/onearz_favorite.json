@@ -1,0 +1,43 @@
+{
+  "type": "enum",
+  "title": {
+    "en": "Favourites",
+    "nl": "Favorieten",
+    "de": "Favoriten",
+    "fr": "Favoris",
+    "it": "Preferiti",
+    "sv": "Favoriter",
+    "no": "Favoritter",
+    "es": "Favoritos",
+    "da": "Favoritter",
+    "ru": "Избранное",
+    "pl": "Ulubione",
+    "ko": "즐겨찾기",
+    "ar": "المفضلة"
+  },
+  "getable": true,
+  "setable": true,
+  "uiComponent": "picker",
+  "icon": "/assets/favorite.svg",
+  "insights": false,
+  "values": [
+    {
+      "id": "none",
+      "title": {
+        "en": "No favourites yet",
+        "nl": "Nog geen favorieten",
+        "de": "Noch keine Favoriten",
+        "fr": "Aucun favori pour le moment",
+        "it": "Ancora nessun preferito",
+        "sv": "Inga favoriter än",
+        "no": "Ingen favoritter ennå",
+        "es": "Aún no hay favoritos",
+        "da": "Ingen favoritter endnu",
+        "ru": "Пока нет избранного",
+        "pl": "Brak ulubionych",
+        "ko": "즐겨찾기가 아직 없음",
+        "ar": "لا توجد مفضلات بعد"
+      }
+    }
+  ]
+}

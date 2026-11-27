@@ -1,0 +1,205 @@
+{
+  "type": "enum",
+  "title": {
+    "en": "Streaming service",
+    "nl": "Streamingdienst",
+    "de": "Streamingdienst",
+    "fr": "Service de streaming",
+    "it": "Servizio di streaming",
+    "sv": "Streamingtjänst",
+    "no": "Strømmetjeneste",
+    "es": "Servicio de streaming",
+    "da": "Streamingtjeneste",
+    "ru": "Стриминговый сервис",
+    "pl": "Serwis streamingowy",
+    "ko": "스트리밍 서비스",
+    "ar": "خدمة البث"
+  },
+  "getable": true,
+  "setable": false,
+  "uiComponent": "sensor",
+  "icon": "/assets/service.svg",
+  "insights": false,
+  "values": [
+    {
+      "id": "tunein",
+      "title": {
+        "en": "TuneIn",
+        "nl": "TuneIn",
+        "de": "TuneIn",
+        "fr": "TuneIn",
+        "it": "TuneIn",
+        "sv": "TuneIn",
+        "no": "TuneIn",
+        "es": "TuneIn",
+        "da": "TuneIn",
+        "ru": "TuneIn",
+        "pl": "TuneIn",
+        "ko": "TuneIn",
+        "ar": "TuneIn"
+      }
+    },
+    {
+      "id": "iheartradio",
+      "title": {
+        "en": "iHeartRadio",
+        "nl": "iHeartRadio",
+        "de": "iHeartRadio",
+        "fr": "iHeartRadio",
+        "it": "iHeartRadio",
+        "sv": "iHeartRadio",
+        "no": "iHeartRadio",
+        "es": "iHeartRadio",
+        "da": "iHeartRadio",
+        "ru": "iHeartRadio",
+        "pl": "iHeartRadio",
+        "ko": "iHeartRadio",
+        "ar": "iHeartRadio"
+      }
+    },
+    {
+      "id": "spotify",
+      "title": {
+        "en": "Spotify",
+        "nl": "Spotify",
+        "de": "Spotify",
+        "fr": "Spotify",
+        "it": "Spotify",
+        "sv": "Spotify",
+        "no": "Spotify",
+        "es": "Spotify",
+        "da": "Spotify",
+        "ru": "Spotify",
+        "pl": "Spotify",
+        "ko": "Spotify",
+        "ar": "Spotify"
+      }
+    },
+    {
+      "id": "tidal",
+      "title": {
+        "en": "TIDAL",
+        "nl": "TIDAL",
+        "de": "TIDAL",
+        "fr": "TIDAL",
+        "it": "TIDAL",
+        "sv": "TIDAL",
+        "no": "TIDAL",
+        "es": "TIDAL",
+        "da": "TIDAL",
+        "ru": "TIDAL",
+        "pl": "TIDAL",
+        "ko": "TIDAL",
+        "ar": "TIDAL"
+      }
+    },
+    {
+      "id": "napster",
+      "title": {
+        "en": "Napster",
+        "nl": "Napster",
+        "de": "Napster",
+        "fr": "Napster",
+        "it": "Napster",
+        "sv": "Napster",
+        "no": "Napster",
+        "es": "Napster",
+        "da": "Napster",
+        "ru": "Napster",
+        "pl": "Napster",
+        "ko": "Napster",
+        "ar": "Napster"
+      }
+    },
+    {
+      "id": "alexa",
+      "title": {
+        "en": "Amazon Alexa",
+        "nl": "Amazon Alexa",
+        "de": "Amazon Alexa",
+        "fr": "Amazon Alexa",
+        "it": "Amazon Alexa",
+        "sv": "Amazon Alexa",
+        "no": "Amazon Alexa",
+        "es": "Amazon Alexa",
+        "da": "Amazon Alexa",
+        "ru": "Amazon Alexa",
+        "pl": "Amazon Alexa",
+        "ko": "Amazon Alexa",
+        "ar": "Amazon Alexa"
+      }
+    },
+    {
+      "id": "airplay",
+      "title": {
+        "en": "AirPlay",
+        "nl": "AirPlay",
+        "de": "AirPlay",
+        "fr": "AirPlay",
+        "it": "AirPlay",
+        "sv": "AirPlay",
+        "no": "AirPlay",
+        "es": "AirPlay",
+        "da": "AirPlay",
+        "ru": "AirPlay",
+        "pl": "AirPlay",
+        "ko": "AirPlay",
+        "ar": "AirPlay"
+      }
+    },
+    {
+      "id": "dlna",
+      "title": {
+        "en": "DLNA",
+        "nl": "DLNA",
+        "de": "DLNA",
+        "fr": "DLNA",
+        "it": "DLNA",
+        "sv": "DLNA",
+        "no": "DLNA",
+        "es": "DLNA",
+        "da": "DLNA",
+        "ru": "DLNA",
+        "pl": "DLNA",
+        "ko": "DLNA",
+        "ar": "DLNA"
+      }
+    },
+    {
+      "id": "stream",
+      "title": {
+        "en": "Internet radio",
+        "nl": "Internetradio",
+        "de": "Internetradio",
+        "fr": "Radio internet",
+        "it": "Radio internet",
+        "sv": "Internetradio",
+        "no": "Nettradio",
+        "es": "Radio por internet",
+        "da": "Netradio",
+        "ru": "Интернет-радио",
+        "pl": "Radio internetowe",
+        "ko": "인터넷 라디오",
+        "ar": "راديو الإنترنت"
+      }
+    },
+    {
+      "id": "other",
+      "title": {
+        "en": "Other",
+        "nl": "Andere",
+        "de": "Andere",
+        "fr": "Autre",
+        "it": "Altro",
+        "sv": "Annat",
+        "no": "Annet",
+        "es": "Otro",
+        "da": "Andet",
+        "ru": "Другое",
+        "pl": "Inne",
+        "ko": "기타",
+        "ar": "أخرى"
+      }
+    }
+  ]
+}

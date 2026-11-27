@@ -1,0 +1,18 @@
+{
+  "name": "be.lukdg.onearz",
+  "version": "2026.1125.0",
+  "private": true,
+  "description": "Local control of ON.EARZ (LinkPlay) wifi speakers and soundbars for Homey",
+  "main": "app.js",
+  "author": "Luk De Groote <luk@lukdg.be>",
+  "license": "MIT",
+  "engines": {
+    "node": ">=16"
+  },
+  "scripts": {
+    "test": "node test/probe.js",
+    "discover": "node test/discover.js",
+    "version": "node scripts/set-version.js"
+  },
+  "dependencies": {}
+}

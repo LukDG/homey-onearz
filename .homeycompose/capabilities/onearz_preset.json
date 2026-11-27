@@ -1,0 +1,133 @@
+{
+  "type": "enum",
+  "title": {
+    "en": "Presets",
+    "nl": "Voorkeuzes",
+    "de": "Senderspeicher",
+    "fr": "Préréglages",
+    "it": "Preselezioni",
+    "sv": "Förval",
+    "no": "Forhåndsvalg",
+    "es": "Presintonías",
+    "da": "Forvalg",
+    "ru": "Пресеты",
+    "pl": "Pamięci",
+    "ko": "프리셋",
+    "ar": "الإعدادات المسبقة"
+  },
+  "getable": true,
+  "setable": true,
+  "uiComponent": "picker",
+  "icon": "/assets/preset.svg",
+  "insights": false,
+  "values": [
+    {
+      "id": "p1",
+      "title": {
+        "en": "Preset 1",
+        "nl": "Voorkeuze 1",
+        "de": "Senderspeicher 1",
+        "fr": "Préréglage 1",
+        "it": "Preselezione 1",
+        "sv": "Förval 1",
+        "no": "Forhåndsvalg 1",
+        "es": "Presintonía 1",
+        "da": "Forvalg 1",
+        "ru": "Пресет 1",
+        "pl": "Pamięć 1",
+        "ko": "프리셋 1",
+        "ar": "الإعداد المسبق 1"
+      }
+    },
+    {
+      "id": "p2",
+      "title": {
+        "en": "Preset 2",
+        "nl": "Voorkeuze 2",
+        "de": "Senderspeicher 2",
+        "fr": "Préréglage 2",
+        "it": "Preselezione 2",
+        "sv": "Förval 2",
+        "no": "Forhåndsvalg 2",
+        "es": "Presintonía 2",
+        "da": "Forvalg 2",
+        "ru": "Пресет 2",
+        "pl": "Pamięć 2",
+        "ko": "프리셋 2",
+        "ar": "الإعداد المسبق 2"
+      }
+    },
+    {
+      "id": "p3",
+      "title": {
+        "en": "Preset 3",
+        "nl": "Voorkeuze 3",
+        "de": "Senderspeicher 3",
+        "fr": "Préréglage 3",
+        "it": "Preselezione 3",
+        "sv": "Förval 3",
+        "no": "Forhåndsvalg 3",
+        "es": "Presintonía 3",
+        "da": "Forvalg 3",
+        "ru": "Пресет 3",
+        "pl": "Pamięć 3",
+        "ko": "프리셋 3",
+        "ar": "الإعداد المسبق 3"
+      }
+    },
+    {
+      "id": "p4",
+      "title": {
+        "en": "Preset 4",
+        "nl": "Voorkeuze 4",
+        "de": "Senderspeicher 4",
+        "fr": "Préréglage 4",
+        "it": "Preselezione 4",
+        "sv": "Förval 4",
+        "no": "Forhåndsvalg 4",
+        "es": "Presintonía 4",
+        "da": "Forvalg 4",
+        "ru": "Пресет 4",
+        "pl": "Pamięć 4",
+        "ko": "프리셋 4",
+        "ar": "الإعداد المسبق 4"
+      }
+    },
+    {
+      "id": "p5",
+      "title": {
+        "en": "Preset 5",
+        "nl": "Voorkeuze 5",
+        "de": "Senderspeicher 5",
+        "fr": "Préréglage 5",
+        "it": "Preselezione 5",
+        "sv": "Förval 5",
+        "no": "Forhåndsvalg 5",
+        "es": "Presintonía 5",
+        "da": "Forvalg 5",
+        "ru": "Пресет 5",
+        "pl": "Pamięć 5",
+        "ko": "프리셋 5",
+        "ar": "الإعداد المسبق 5"
+      }
+    },
+    {
+      "id": "p6",
+      "title": {
+        "en": "Preset 6",
+        "nl": "Voorkeuze 6",
+        "de": "Senderspeicher 6",
+        "fr": "Préréglage 6",
+        "it": "Preselezione 6",
+        "sv": "Förval 6",
+        "no": "Forhåndsvalg 6",
+        "es": "Presintonía 6",
+        "da": "Forvalg 6",
+        "ru": "Пресет 6",
+        "pl": "Pamięć 6",
+        "ko": "프리셋 6",
+        "ar": "الإعداد المسبق 6"
+      }
+    }
+  ]
+}

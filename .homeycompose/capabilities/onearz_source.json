@@ -1,0 +1,133 @@
+{
+  "type": "enum",
+  "title": {
+    "en": "Source",
+    "nl": "Bron",
+    "de": "Quelle",
+    "fr": "Source",
+    "it": "Sorgente",
+    "sv": "Källa",
+    "no": "Kilde",
+    "es": "Fuente",
+    "da": "Kilde",
+    "ru": "Источник",
+    "pl": "Źródło",
+    "ko": "소스",
+    "ar": "المصدر"
+  },
+  "getable": true,
+  "setable": true,
+  "uiComponent": "picker",
+  "icon": "/assets/source.svg",
+  "insights": false,
+  "values": [
+    {
+      "id": "network",
+      "title": {
+        "en": "Network / streaming",
+        "nl": "Netwerk / streaming",
+        "de": "Netzwerk / Streaming",
+        "fr": "Réseau / streaming",
+        "it": "Rete / streaming",
+        "sv": "Nätverk / streaming",
+        "no": "Nettverk / strømming",
+        "es": "Red / streaming",
+        "da": "Netværk / streaming",
+        "ru": "Сеть / стриминг",
+        "pl": "Sieć / streaming",
+        "ko": "네트워크 / 스트리밍",
+        "ar": "الشبكة / البث"
+      }
+    },
+    {
+      "id": "radio",
+      "title": {
+        "en": "FM radio",
+        "nl": "FM-radio",
+        "de": "UKW-Radio",
+        "fr": "Radio FM",
+        "it": "Radio FM",
+        "sv": "FM-radio",
+        "no": "FM-radio",
+        "es": "Radio FM",
+        "da": "FM-radio",
+        "ru": "FM-радио",
+        "pl": "Radio FM",
+        "ko": "FM 라디오",
+        "ar": "راديو FM"
+      }
+    },
+    {
+      "id": "bluetooth",
+      "title": {
+        "en": "Bluetooth",
+        "nl": "Bluetooth",
+        "de": "Bluetooth",
+        "fr": "Bluetooth",
+        "it": "Bluetooth",
+        "sv": "Bluetooth",
+        "no": "Bluetooth",
+        "es": "Bluetooth",
+        "da": "Bluetooth",
+        "ru": "Bluetooth",
+        "pl": "Bluetooth",
+        "ko": "Bluetooth",
+        "ar": "Bluetooth"
+      }
+    },
+    {
+      "id": "line_in",
+      "title": {
+        "en": "Line in",
+        "nl": "Line-in",
+        "de": "Line-In",
+        "fr": "Entrée ligne",
+        "it": "Ingresso linea",
+        "sv": "Linjeingång",
+        "no": "Linjeinngang",
+        "es": "Entrada de línea",
+        "da": "Linjeindgang",
+        "ru": "Линейный вход",
+        "pl": "Wejście liniowe",
+        "ko": "라인 입력",
+        "ar": "دخل الخط"
+      }
+    },
+    {
+      "id": "line_in2",
+      "title": {
+        "en": "Line in 2",
+        "nl": "Line-in 2",
+        "de": "Line-In 2",
+        "fr": "Entrée ligne 2",
+        "it": "Ingresso linea 2",
+        "sv": "Linjeingång 2",
+        "no": "Linjeinngang 2",
+        "es": "Entrada de línea 2",
+        "da": "Linjeindgang 2",
+        "ru": "Линейный вход 2",
+        "pl": "Wejście liniowe 2",
+        "ko": "라인 입력 2",
+        "ar": "دخل الخط 2"
+      }
+    },
+    {
+      "id": "optical",
+      "title": {
+        "en": "Optical",
+        "nl": "Optisch",
+        "de": "Optisch",
+        "fr": "Optique",
+        "it": "Ottico",
+        "sv": "Optisk",
+        "no": "Optisk",
+        "es": "Óptica",
+        "da": "Optisk",
+        "ru": "Оптический",
+        "pl": "Optyczne",
+        "ko": "광입력",
+        "ar": "بصري"
+      }
+    }
+  ]
+}

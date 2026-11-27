@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    :root {
+      --bg: #ffffff;
+      --fg: #1c1c1e;
+      --muted: #8a8a8e;
+      --chip: #f0f0f3;
+      --chip-fg: #1c1c1e;
+      --accent: #f29a1f;
+      --accent-fg: #1c1c1e;
+      --line: rgba(0, 0, 0, .08);
+    }
+    @media (prefers-color-scheme: dark) {
+      :root { --bg: #1c1c1e; --fg: #f2f2f7; --muted: #98989f; --chip: #2c2c2e; --chip-fg: #f2f2f7; --line: rgba(255, 255, 255, .1); }
+    }
+    html.homey-dark-mode { --bg: #1c1c1e; --fg: #f2f2f7; --muted: #98989f; --chip: #2c2c2e; --chip-fg: #f2f2f7; --line: rgba(255, 255, 255, .1); }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body { margin: 0; padding: 0; background: var(--bg); color: var(--fg);
+      font: 14px/1.35 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    #app { padding: 14px; }
+    .row { display: flex; align-items: center; gap: 8px; }
+    .between { justify-content: space-between; }
+    .name { font-weight: 600; font-size: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--muted); flex: none; }
+    .dot.on { background: #34c759; }
+    .display { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 12px; letter-spacing: .08em;
+      color: #f29a1f; background: #111; border-radius: 6px; padding: 3px 8px; text-transform: uppercase; white-space: nowrap; }
+    .np { margin: 12px 0 10px; min-height: 40px; }
+    .np .t1 { font-weight: 600; font-size: 16px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .np .t2 { color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    button { font: inherit; color: var(--chip-fg); background: var(--chip); border: 0; border-radius: 10px;
+      padding: 8px 10px; cursor: pointer; transition: transform .08s, opacity .2s; }
+    button:active { transform: scale(.96); }
+    button.sel { background: var(--accent); color: var(--accent-fg); }
+    button:disabled { opacity: .4; }
+    .icon { width: 40px; height: 40px; padding: 0; display: inline-flex; align-items: center; justify-content: center; border-radius: 50%; }
+    .icon svg { width: 20px; height: 20px; fill: currentColor; }
+    .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+    .chips button { padding: 6px 10px; font-size: 13px; }
+    .section { border-top: 1px solid var(--line); padding-top: 10px; margin-top: 10px; }
+    .label { font-size: 12px; color: var(--muted); margin-bottom: 6px; text-transform: uppercase; letter-spacing: .03em; }
+    input[type=range] { flex: 1; accent-color: var(--accent); }
+    .err { color: #e53935; font-size: 12px; min-height: 16px; margin-top: 6px; }
+    .offline .needs-on { opacity: .35; pointer-events: none; }
+    .search { display: flex; gap: 6px; margin-top: 8px; }
+    .search input { flex: 1; min-width: 0; font: inherit; color: var(--fg); background: var(--chip); border: 0; border-radius: 10px; padding: 8px 10px; outline: none; }
+    .results { margin-top: 6px; max-height: 180px; overflow-y: auto; }
+    .res { display: flex; align-items: center; gap: 8px; padding: 6px 2px; border-bottom: 1px solid var(--line); cursor: pointer; }
+    .res img, .res .ph { width: 28px; height: 28px; border-radius: 6px; object-fit: cover; background: var(--chip); flex: none; }
+    .res .txt { flex: 1; min-width: 0; }
+    .res .n { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .res .d { font-size: 11px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .res button { padding: 4px 9px; }
+    .hint { font-size: 12px; color: var(--muted); }
+    .labelrow { display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px; }
+    .labelrow .label { margin: 0; }
+    .star { padding: 4px 10px; font-size: 12px; }
+  </style>
+</head>
+<body>
+  <div id="app">
+    <div class="row between">
+      <div class="row" style="min-width:0">
+        <span id="dot" class="dot"></span>
+        <span id="name" class="name">ON.EARZ</span>
+      </div>
+      <span id="display" class="display">--</span>
+    </div>
+
+    <div class="needs-on">
+      <div class="np">
+        <div id="t1" class="t1">&nbsp;</div>
+        <div id="t2" class="t2">&nbsp;</div>
+      </div>
+
+      <div id="sources" class="chips"></div>
+
+      <div class="row" style="margin-top:12px">
+        <button id="prev" class="icon"><svg viewBox="0 0 24 24"><path d="M6 6h2v12H6zM9.5 12 18 6v12z"/></svg></button>
+        <button id="play" class="icon"><svg id="playIcon" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button>
+        <button id="next" class="icon"><svg viewBox="0 0 24 24"><path d="M16 6h2v12h-2zM6 18l8.5-6L6 6z"/></svg></button>
+        <button id="mute" class="icon" style="margin-left:6px"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3A4.5 4.5 0 0 0 14 8v8a4.5 4.5 0 0 0 2.5-4z"/></svg></button>
+        <input id="volume" type="range" min="0" max="100" step="1" />
+      </div>
+
+      <div class="section">
+        <div class="labelrow">
+          <div class="label" data-t="favorites">Favourites</div>
+          <button id="save" class="star" style="display:none">&#9733; <span data-t="save">Save as favourite</span></button>
+        </div>
+        <div id="favorites" class="chips"></div>
+        <div class="search">
+          <input id="q" type="search" autocomplete="off" />
+        </div>
+        <div id="results" class="results"></div>
+      </div>
+
+      <div class="section">
+        <div class="label" data-t="presets">Presets</div>
+        <div id="presets" class="chips"></div>
+      </div>
+    </div>
+    <div id="err" class="err"></div>
+  </div>
+
+  <script type="text/javascript">
+    function onHomeyReady(Homey) {
+      var settings = Homey.getSettings() || {};
+      var speakerId = settings.speaker && settings.speaker.id ? settings.speaker.id : '';
+      var state = null;
+      var draggingVolume = false;
+      var busy = 0;
+
+      var $ = function (id) { return document.getElementById(id); };
+      var t = function (key, fallback) {
+        try { var v = Homey.__('widget.' + key); return v && v !== 'widget.' + key ? v : fallback; } catch (e) { return fallback; }
+      };
+      document.querySelectorAll('[data-t]').forEach(function (el) {
+        el.textContent = t(el.getAttribute('data-t'), el.textContent);
+      });
+
+      function q() { return speakerId ? '?id=' + encodeURIComponent(speakerId) : ''; }
+      function showError(err) { $('err').textContent = err ? (err.message || String(err)) : ''; }
+      function resize() { Homey.setHeight(document.getElementById('app').offsetHeight).catch(function () {}); }
+
+      function act(action, value) {
+        busy++;
+        showError('');
+        if (Homey.hapticFeedback) { try { Homey.hapticFeedback(); } catch (e) { /* */ } }
+        return Homey.api('POST', '/action', { id: speakerId, action: action, value: value })
+          .catch(showError)
+          .then(function () { busy--; setTimeout(refresh, 700); });
+      }
+
+      function render() {
+        if (!state) return;
+        $('name').textContent = state.name;
+        $('dot').className = 'dot' + (state.available ? ' on' : '');
+        $('app').className = state.available ? '' : 'offline';
+        $('display').textContent = state.available
+          ? (state.serviceName || state.sourceName || '--')
+          : t('offline', 'Offline');
+        $('t1').textContent = state.available ? (state.track || state.sourceName || ' ') : t('offline_hint', 'Switch the speaker on');
+        $('t2').textContent = state.available && state.artist && state.artist !== state.track ? state.artist : ' ';
+        $('mute').className = 'icon' + (state.mute ? ' sel' : '');
+        $('playIcon').innerHTML = state.playing
+          ? '<path d="M6 5h4v14H6zm8 0h4v14h-4z"/>'
+          : '<path d="M8 5v14l11-7z"/>';
+        if (!draggingVolume && typeof state.volume === 'number') $('volume').value = Math.round(state.volume * 100);
+
+        var src = $('sources');
+        src.innerHTML = '';
+        (state.sources || []).forEach(function (s) {
+          var b = document.createElement('button');
+          b.textContent = s.name;
+          if (s.id === state.source) b.className = 'sel';
+          b.onclick = function () { act('source', s.id); };
+          src.appendChild(b);
+        });
+
+        var fv = $('favorites');
+        fv.innerHTML = '';
+        if (!(state.favorites || []).length) {
+          var h = document.createElement('div');
+          h.className = 'hint';
+          h.textContent = t('no_favorites', 'No favourites yet');
+          fv.appendChild(h);
+        }
+        (state.favorites || []).forEach(function (f) {
+          var b = document.createElement('button');
+          b.textContent = f.name;
+          if (f.id === state.favorite) b.className = 'sel';
+          b.onclick = function () { act('favorite', f.id); };
+          fv.appendChild(b);
+        });
+        $('save').style.display = state.canSave && !state.favorite ? '' : 'none';
+
+        var p = $('presets');
+        p.innerHTML = '';
+        for (var i = 1; i <= (state.presets || 6); i++) {
+          (function (n) {
+            var b = document.createElement('button');
+            b.textContent = String(n);
+            b.style.minWidth = '40px';
+            if (state.preset === 'p' + n) b.className = 'sel';
+            b.onclick = function () { act('preset', n); };
+            p.appendChild(b);
+          })(i);
+        }
+        resize();
+      }
+
+      function refresh() {
+        if (busy > 0) return;
+        Homey.api('GET', '/state' + q()).then(function (res) {
+          state = res;
+          render();
+        }).catch(showError);
+      }
+
+      $('q').placeholder = t('search', 'Search a station');
+      var searchTimer = null;
+      function renderResults(list) {
+        var box = $('results');
+        box.innerHTML = '';
+        if (!list.length) {
+          var h = document.createElement('div');
+          h.className = 'hint';
+          h.textContent = t('no_results', 'No stations found');
+          box.appendChild(h);
+        }
+        list.forEach(function (st) {
+          var row = document.createElement('div');
+          row.className = 'res';
+          var img;
+          if (/^https:\/\//i.test(st.favicon || '')) {
+            img = document.createElement('img');
+            img.src = st.favicon;
+            img.onerror = function () { img.style.visibility = 'hidden'; };
+          } else {
+            img = document.createElement('div');
+            img.className = 'ph';
+          }
+          var txt = document.createElement('div');
+          txt.className = 'txt';
+          txt.innerHTML = '<div class="n"></div><div class="d"></div>';
+          txt.firstChild.textContent = st.name;
+          txt.lastChild.textContent = [st.country, st.codec, st.bitrate ? st.bitrate + ' kbps' : ''].filter(Boolean).join(' · ');
+          var add = document.createElement('button');
+          add.textContent = '+';
+          add.title = t('add', 'Add to favourites');
+          add.onclick = function (e) {
+            e.stopPropagation();
+            Homey.api('POST', '/favorites', st).then(function () { add.textContent = '\u2713'; refresh(); }).catch(showError);
+          };
+          row.onclick = function () { act('station', st); };
+          row.appendChild(img);
+          row.appendChild(txt);
+          row.appendChild(add);
+          box.appendChild(row);
+        });
+        resize();
+      }
+      $('q').oninput = function () {
+        clearTimeout(searchTimer);
+        var q = $('q').value.trim();
+        if (!q) { $('results').innerHTML = ''; resize(); return; }
+        searchTimer = setTimeout(function () {
+          Homey.api('GET', '/search?q=' + encodeURIComponent(q)).then(renderResults).catch(showError);
+        }, 400);
+      };
+      $('save').onclick = function () { act('save'); };
+
+      $('play').onclick = function () { act('play', !(state && state.playing)); };
+      $('next').onclick = function () { act('next'); };
+      $('prev').onclick = function () { act('prev'); };
+      $('mute').onclick = function () { act('mute', !(state && state.mute)); };
+      $('volume').oninput = function () { draggingVolume = true; };
+      $('volume').onchange = function () {
+        draggingVolume = false;
+        act('volume', Number($('volume').value) / 100);
+      };
+
+      Homey.api('GET', '/state' + q()).then(function (res) {
+        state = res;
+        render();
+        Homey.ready({ height: document.getElementById('app').offsetHeight });
+      }).catch(function (err) {
+        showError(err);
+        Homey.ready();
+      });
+
+      setInterval(refresh, 2500);
+    }
+  </script>
+</body>
+</html>

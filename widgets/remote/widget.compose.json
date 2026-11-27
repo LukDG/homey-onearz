@@ -1,0 +1,58 @@
+{
+  "name": {
+    "en": "ON.EARZ remote",
+    "nl": "ON.EARZ-bediening",
+    "de": "ON.EARZ-Fernbedienung",
+    "fr": "Télécommande ON.EARZ",
+    "it": "Telecomando ON.EARZ",
+    "sv": "ON.EARZ-fjärrkontroll",
+    "no": "ON.EARZ-fjernkontroll",
+    "es": "Mando ON.EARZ",
+    "da": "ON.EARZ-fjernbetjening",
+    "ru": "Пульт ON.EARZ",
+    "pl": "Pilot ON.EARZ",
+    "ko": "ON.EARZ 리모컨",
+    "ar": "جهاز تحكم ON.EARZ"
+  },
+  "height": 420,
+  "transparent": false,
+  "settings": [
+    {
+      "id": "speaker",
+      "type": "autocomplete",
+      "title": {
+        "en": "Speaker",
+        "nl": "Speaker",
+        "de": "Lautsprecher",
+        "fr": "Enceinte",
+        "it": "Altoparlante",
+        "sv": "Högtalare",
+        "no": "Høyttaler",
+        "es": "Altavoz",
+        "da": "Højttaler",
+        "ru": "Колонка",
+        "pl": "Głośnik",
+        "ko": "스피커",
+        "ar": "مكبر الصوت"
+      }
+    }
+  ],
+  "api": {
+    "getState": {
+      "method": "GET",
+      "path": "/state"
+    },
+    "action": {
+      "method": "POST",
+      "path": "/action"
+    },
+    "search": {
+      "method": "GET",
+      "path": "/search"
+    },
+    "addFavorite": {
+      "method": "POST",
+      "path": "/favorites"
+    }
+  }
+}

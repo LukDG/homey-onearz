@@ -1,0 +1,2190 @@
+{
+  "_comment": "This file is generated. Please edit .homeycompose/app.json instead.",
+  "id": "be.lukdg.onearz",
+  "version": "2026.1125.0",
+  "compatibility": ">=12.3.0",
+  "sdk": 3,
+  "platforms": [
+    "local"
+  ],
+  "name": {
+    "en": "ON.EARZ",
+    "nl": "ON.EARZ",
+    "de": "ON.EARZ",
+    "fr": "ON.EARZ",
+    "it": "ON.EARZ",
+    "sv": "ON.EARZ",
+    "no": "ON.EARZ",
+    "es": "ON.EARZ",
+    "da": "ON.EARZ",
+    "ru": "ON.EARZ",
+    "pl": "ON.EARZ",
+    "ko": "ON.EARZ",
+    "ar": "ON.EARZ"
+  },
+  "description": {
+    "en": "Your soundbar, in tune with your home",
+    "nl": "Je soundbar, afgestemd op je huis",
+    "de": "Deine Soundbar, abgestimmt auf dein Zuhause",
+    "fr": "Votre barre de son, accordée à votre maison",
+    "it": "La tua soundbar, sintonizzata sulla tua casa",
+    "sv": "Din soundbar, i takt med ditt hem",
+    "no": "Lydplanken din, i takt med hjemmet ditt",
+    "es": "Tu barra de sonido, en sintonía con tu hogar",
+    "da": "Din soundbar, i takt med dit hjem",
+    "ru": "Ваш саундбар в гармонии с вашим домом",
+    "pl": "Twój soundbar zestrojony z Twoim domem",
+    "ko": "집과 함께 맞춰지는 사운드바",
+    "ar": "مكبر الصوت لديك، متناغم مع منزلك"
+  },
+  "category": [
+    "music"
+  ],
+  "permissions": [],
+  "brandColor": "#E8891A",
+  "images": {
+    "small": "/assets/images/small.png",
+    "large": "/assets/images/large.png",
+    "xlarge": "/assets/images/xlarge.png"
+  },
+  "author": {
+    "name": "Luk De Groote",
+    "email": "luk@lukdg.be"
+  },
+  "support": "https://github.com/LukDG/homey-onearz/issues",
+  "tags": {
+    "en": [
+      "on.earz",
+      "onearz",
+      "lounge play",
+      "linkplay",
+      "soundbar",
+      "wifi speaker",
+      "fm radio",
+      "tunein",
+      "spotify"
+    ],
+    "nl": [
+      "on.earz",
+      "onearz",
+      "lounge play",
+      "linkplay",
+      "soundbar",
+      "wifi-speaker",
+      "fm-radio",
+      "tunein",
+      "spotify"
+    ],
+    "de": [
+      "on.earz",
+      "onearz",
+      "lounge play",
+      "linkplay",
+      "soundbar",
+      "WLAN-Lautsprecher",
+      "UKW-Radio",
+      "tunein",
+      "spotify"
+    ],
+    "fr": [
+      "on.earz",
+      "onearz",
+      "lounge play",
+      "linkplay",
+      "soundbar",
+      "enceinte wifi",
+      "radio fm",
+      "tunein",
+      "spotify"
+    ],
+    "it": [
+      "on.earz",
+      "onearz",
+      "lounge play",
+      "linkplay",
+      "soundbar",
+      "altoparlante wifi",
+      "radio fm",
+      "tunein",
+      "spotify"
+    ],
+    "sv": [
+      "on.earz",
+      "onearz",
+      "lounge play",
+      "linkplay",
+      "soundbar",
+      "wifi-högtalare",
+      "fm-radio",
+      "tunein",
+      "spotify"
+    ],
+    "no": [
+      "on.earz",
+      "onearz",
+      "lounge play",
+      "linkplay",
+      "soundbar",
+      "wifi-høyttaler",
+      "fm-radio",
+      "tunein",
+      "spotify"
+    ],
+    "es": [
+      "on.earz",
+      "onearz",
+      "lounge play",
+      "linkplay",
+      "soundbar",
+      "altavoz wifi",
+      "radio fm",
+      "tunein",
+      "spotify"
+    ],
+    "da": [
+      "on.earz",
+      "onearz",
+      "lounge play",
+      "linkplay",
+      "soundbar",
+      "wifi-højttaler",
+      "fm-radio",
+      "tunein",
+      "spotify"
+    ],
+    "ru": [
+      "on.earz",
+      "onearz",
+      "lounge play",
+      "linkplay",
+      "soundbar",
+      "wifi-колонка",
+      "fm-радио",
+      "tunein",
+      "spotify"
+    ],
+    "pl": [
+      "on.earz",
+      "onearz",
+      "lounge play",
+      "linkplay",
+      "soundbar",
+      "głośnik wifi",
+      "radio fm",
+      "tunein",
+      "spotify"
+    ],
+    "ko": [
+      "on.earz",
+      "onearz",
+      "lounge play",
+      "linkplay",
+      "soundbar",
+      "와이파이 스피커",
+      "fm 라디오",
+      "tunein",
+      "spotify"
+    ],
+    "ar": [
+      "on.earz",
+      "onearz",
+      "lounge play",
+      "linkplay",
+      "soundbar",
+      "مكبر صوت واي فاي",
+      "راديو fm",
+      "tunein",
+      "spotify"
+    ]
+  },
+  "api": {
+    "getStatus": {
+      "method": "GET",
+      "path": "/status"
+    },
+    "getFavorites": {
+      "method": "GET",
+      "path": "/favorites"
+    },
+    "addFavorite": {
+      "method": "POST",
+      "path": "/favorites"
+    },
+    "updateFavorite": {
+      "method": "PUT",
+      "path": "/favorites/:id"
+    },
+    "removeFavorite": {
+      "method": "DELETE",
+      "path": "/favorites/:id"
+    },
+    "searchStations": {
+      "method": "GET",
+      "path": "/stations"
+    },
+    "getLog": {
+      "method": "GET",
+      "path": "/log"
+    },
+    "clearLog": {
+      "method": "DELETE",
+      "path": "/log"
+    }
+  },
+  "flow": {
+    "triggers": [
+      {
+        "id": "source_changed",
+        "title": {
+          "en": "The source changed",
+          "nl": "De bron is veranderd",
+          "de": "Die Quelle hat sich geändert",
+          "fr": "La source a changé",
+          "it": "La sorgente è cambiata",
+          "sv": "Källan har ändrats",
+          "no": "Kilden er endret",
+          "es": "La fuente ha cambiado",
+          "da": "Kilden er ændret",
+          "ru": "Источник изменился",
+          "pl": "Źródło zostało zmienione",
+          "ko": "소스가 변경됨",
+          "ar": "تغيّر المصدر"
+        },
+        "hint": {
+          "en": "Also when you switch on the speaker itself or in another app.",
+          "nl": "Ook als je op de speaker zelf of in een andere app wisselt.",
+          "de": "Auch wenn du am Lautsprecher selbst oder in einer anderen App wechselst.",
+          "fr": "Aussi lorsque vous changez sur l'enceinte elle-même ou dans une autre app.",
+          "it": "Anche quando cambi sull'altoparlante stesso o in un'altra app.",
+          "sv": "Även när du byter på högtalaren själv eller i en annan app.",
+          "no": "Også når du bytter på selve høyttaleren eller i en annen app.",
+          "es": "También cuando cambias en el propio altavoz o en otra app.",
+          "da": "Også når du skifter på selve højttaleren eller i en anden app.",
+          "ru": "Также при переключении на самой колонке или в другом приложении.",
+          "pl": "Także gdy zmienisz je na samym głośniku lub w innej aplikacji.",
+          "ko": "스피커 자체나 다른 앱에서 바꿀 때도 실행됩니다.",
+          "ar": "أيضًا عند التبديل على مكبر الصوت نفسه أو في تطبيق آخر."
+        },
+        "tokens": [
+          {
+            "name": "source",
+            "type": "string",
+            "title": {
+              "en": "Source",
+              "nl": "Bron",
+              "de": "Quelle",
+              "fr": "Source",
+              "it": "Sorgente",
+              "sv": "Källa",
+              "no": "Kilde",
+              "es": "Fuente",
+              "da": "Kilde",
+              "ru": "Источник",
+              "pl": "Źródło",
+              "ko": "소스",
+              "ar": "المصدر"
+            },
+            "example": "FM radio"
+          }
+        ],
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=speaker"
+          }
+        ]
+      },
+      {
+        "id": "service_changed",
+        "title": {
+          "en": "The streaming service changed",
+          "nl": "De streamingdienst is veranderd",
+          "de": "Der Streamingdienst hat sich geändert",
+          "fr": "Le service de streaming a changé",
+          "it": "Il servizio di streaming è cambiato",
+          "sv": "Streamingtjänsten har ändrats",
+          "no": "Strømmetjenesten er endret",
+          "es": "El servicio de streaming ha cambiado",
+          "da": "Streamingtjenesten er ændret",
+          "ru": "Стриминговый сервис изменился",
+          "pl": "Serwis streamingowy się zmienił",
+          "ko": "스트리밍 서비스가 변경됨",
+          "ar": "تغيّرت خدمة البث"
+        },
+        "tokens": [
+          {
+            "name": "service",
+            "type": "string",
+            "title": {
+              "en": "Streaming service",
+              "nl": "Streamingdienst",
+              "de": "Streamingdienst",
+              "fr": "Service de streaming",
+              "it": "Servizio di streaming",
+              "sv": "Streamingtjänst",
+              "no": "Strømmetjeneste",
+              "es": "Servicio de streaming",
+              "da": "Streamingtjeneste",
+              "ru": "Стриминговый сервис",
+              "pl": "Serwis streamingowy",
+              "ko": "스트리밍 서비스",
+              "ar": "خدمة البث"
+            },
+            "example": "TuneIn"
+          }
+        ],
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=speaker"
+          }
+        ]
+      },
+      {
+        "id": "came_online",
+        "title": {
+          "en": "The speaker came online",
+          "nl": "De speaker kwam online",
+          "de": "Der Lautsprecher ist online",
+          "fr": "L'enceinte est en ligne",
+          "it": "L'altoparlante è online",
+          "sv": "Högtalaren kom online",
+          "no": "Høyttaleren kom på nett",
+          "es": "El altavoz se ha conectado",
+          "da": "Højttaleren kom online",
+          "ru": "Колонка появилась в сети",
+          "pl": "Głośnik jest online",
+          "ko": "스피커가 온라인 상태가 됨",
+          "ar": "أصبح مكبر الصوت متصلًا"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=speaker"
+          }
+        ]
+      },
+      {
+        "id": "went_offline",
+        "title": {
+          "en": "The speaker went offline",
+          "nl": "De speaker ging offline",
+          "de": "Der Lautsprecher ist offline",
+          "fr": "L'enceinte est hors ligne",
+          "it": "L'altoparlante è offline",
+          "sv": "Högtalaren gick offline",
+          "no": "Høyttaleren gikk av nett",
+          "es": "El altavoz se ha desconectado",
+          "da": "Højttaleren gik offline",
+          "ru": "Колонка пропала из сети",
+          "pl": "Głośnik jest offline",
+          "ko": "스피커가 오프라인 상태가 됨",
+          "ar": "أصبح مكبر الصوت غير متصل"
+        },
+        "hint": {
+          "en": "The speaker can only be switched off on the speaker itself; then it disappears from the network.",
+          "nl": "De speaker kan je alleen op het toestel zelf uitzetten; dan verdwijnt hij van het netwerk.",
+          "de": "Der Lautsprecher lässt sich nur am Gerät selbst ausschalten; dann verschwindet er aus dem Netzwerk.",
+          "fr": "L'enceinte ne s'éteint que sur l'appareil lui-même ; elle disparaît alors du réseau.",
+          "it": "L'altoparlante si spegne solo dal dispositivo stesso; poi scompare dalla rete.",
+          "sv": "Högtalaren kan bara stängas av på själva enheten; då försvinner den från nätverket.",
+          "no": "Høyttaleren kan bare slås av på selve enheten; da forsvinner den fra nettverket.",
+          "es": "El altavoz solo se apaga desde el propio aparato; entonces desaparece de la red.",
+          "da": "Højttaleren kan kun slukkes på selve enheden; så forsvinder den fra netværket.",
+          "ru": "Колонку можно выключить только на самом устройстве; тогда она пропадает из сети.",
+          "pl": "Głośnik można wyłączyć tylko na samym urządzeniu; wtedy znika z sieci.",
+          "ko": "스피커는 기기 자체에서만 끌 수 있으며, 그러면 네트워크에서 사라집니다.",
+          "ar": "لا يمكن إيقاف مكبر الصوت إلا من الجهاز نفسه، وعندها يختفي من الشبكة."
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=speaker"
+          }
+        ]
+      }
+    ],
+    "conditions": [
+      {
+        "id": "source_is",
+        "title": {
+          "en": "Source is…",
+          "nl": "Bron is…",
+          "de": "Quelle ist…",
+          "fr": "La source est…",
+          "it": "La sorgente è…",
+          "sv": "Källan är…",
+          "no": "Kilden er…",
+          "es": "La fuente es…",
+          "da": "Kilden er…",
+          "ru": "Источник —…",
+          "pl": "Źródło to…",
+          "ko": "소스가…",
+          "ar": "المصدر هو…"
+        },
+        "titleFormatted": {
+          "en": "Source !{{is|is not}} [[source]]",
+          "nl": "Bron !{{is|is niet}} [[source]]",
+          "de": "Quelle !{{ist|ist nicht}} [[source]]",
+          "fr": "La source !{{est|n'est pas}} [[source]]",
+          "it": "La sorgente !{{è|non è}} [[source]]",
+          "sv": "Källan !{{är|är inte}} [[source]]",
+          "no": "Kilden !{{er|er ikke}} [[source]]",
+          "es": "La fuente !{{es|no es}} [[source]]",
+          "da": "Kilden !{{er|er ikke}} [[source]]",
+          "ru": "Источник !{{—|не}} [[source]]",
+          "pl": "Źródło !{{to|to nie}} [[source]]",
+          "ko": "소스가 [[source]]!{{임|이(가) 아님}}",
+          "ar": "المصدر !{{هو|ليس}} [[source]]"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=speaker"
+          },
+          {
+            "type": "autocomplete",
+            "name": "source",
+            "title": {
+              "en": "Source",
+              "nl": "Bron",
+              "de": "Quelle",
+              "fr": "Source",
+              "it": "Sorgente",
+              "sv": "Källa",
+              "no": "Kilde",
+              "es": "Fuente",
+              "da": "Kilde",
+              "ru": "Источник",
+              "pl": "Źródło",
+              "ko": "소스",
+              "ar": "المصدر"
+            },
+            "placeholder": {
+              "en": "Source",
+              "nl": "Bron",
+              "de": "Quelle",
+              "fr": "Source",
+              "it": "Sorgente",
+              "sv": "Källa",
+              "no": "Kilde",
+              "es": "Fuente",
+              "da": "Kilde",
+              "ru": "Источник",
+              "pl": "Źródło",
+              "ko": "소스",
+              "ar": "المصدر"
+            }
+          }
+        ]
+      },
+      {
+        "id": "service_is",
+        "title": {
+          "en": "Streaming service is…",
+          "nl": "Streamingdienst is…",
+          "de": "Streamingdienst ist…",
+          "fr": "Le service de streaming est…",
+          "it": "Il servizio di streaming è…",
+          "sv": "Streamingtjänsten är…",
+          "no": "Strømmetjenesten er…",
+          "es": "El servicio de streaming es…",
+          "da": "Streamingtjenesten er…",
+          "ru": "Стриминговый сервис —…",
+          "pl": "Serwis streamingowy to…",
+          "ko": "스트리밍 서비스가…",
+          "ar": "خدمة البث هي…"
+        },
+        "titleFormatted": {
+          "en": "Streaming service !{{is|is not}} [[service]]",
+          "nl": "Streamingdienst !{{is|is niet}} [[service]]",
+          "de": "Streamingdienst !{{ist|ist nicht}} [[service]]",
+          "fr": "Le service de streaming !{{est|n'est pas}} [[service]]",
+          "it": "Il servizio di streaming !{{è|non è}} [[service]]",
+          "sv": "Streamingtjänsten !{{är|är inte}} [[service]]",
+          "no": "Strømmetjenesten !{{er|er ikke}} [[service]]",
+          "es": "El servicio de streaming !{{es|no es}} [[service]]",
+          "da": "Streamingtjenesten !{{er|er ikke}} [[service]]",
+          "ru": "Стриминговый сервис !{{—|не}} [[service]]",
+          "pl": "Serwis streamingowy !{{to|to nie}} [[service]]",
+          "ko": "스트리밍 서비스가 [[service]]!{{임|이(가) 아님}}",
+          "ar": "خدمة البث !{{هي|ليست}} [[service]]"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=speaker"
+          },
+          {
+            "type": "autocomplete",
+            "name": "service",
+            "title": {
+              "en": "Streaming service",
+              "nl": "Streamingdienst",
+              "de": "Streamingdienst",
+              "fr": "Service de streaming",
+              "it": "Servizio di streaming",
+              "sv": "Streamingtjänst",
+              "no": "Strømmetjeneste",
+              "es": "Servicio de streaming",
+              "da": "Streamingtjeneste",
+              "ru": "Стриминговый сервис",
+              "pl": "Serwis streamingowy",
+              "ko": "스트리밍 서비스",
+              "ar": "خدمة البث"
+            },
+            "placeholder": {
+              "en": "Streaming service",
+              "nl": "Streamingdienst",
+              "de": "Streamingdienst",
+              "fr": "Service de streaming",
+              "it": "Servizio di streaming",
+              "sv": "Streamingtjänst",
+              "no": "Strømmetjeneste",
+              "es": "Servicio de streaming",
+              "da": "Streamingtjeneste",
+              "ru": "Стриминговый сервис",
+              "pl": "Serwis streamingowy",
+              "ko": "스트리밍 서비스",
+              "ar": "خدمة البث"
+            }
+          }
+        ]
+      },
+      {
+        "id": "favorite_is",
+        "title": {
+          "en": "Favourite is playing…",
+          "nl": "Favoriet speelt…",
+          "de": "Favorit läuft…",
+          "fr": "Le favori est en lecture…",
+          "it": "Il preferito è in riproduzione…",
+          "sv": "Favorit spelas…",
+          "no": "Favoritt spilles…",
+          "es": "El favorito está sonando…",
+          "da": "Favorit spiller…",
+          "ru": "Избранное играет…",
+          "pl": "Ulubiona gra…",
+          "ko": "즐겨찾기 재생 중…",
+          "ar": "المفضلة قيد التشغيل…"
+        },
+        "titleFormatted": {
+          "en": "Favourite [[favorite]] !{{is|is not}} playing",
+          "nl": "Favoriet [[favorite]] !{{speelt|speelt niet}}",
+          "de": "Favorit [[favorite]] !{{läuft|läuft nicht}}",
+          "fr": "Le favori [[favorite]] !{{est|n'est pas}} en lecture",
+          "it": "Il preferito [[favorite]] !{{è|non è}} in riproduzione",
+          "sv": "Favorit [[favorite]] !{{spelas|spelas inte}}",
+          "no": "Favoritt [[favorite]] !{{spilles|spilles ikke}}",
+          "es": "El favorito [[favorite]] !{{está|no está}} sonando",
+          "da": "Favorit [[favorite]] !{{spiller|spiller ikke}}",
+          "ru": "Избранное [[favorite]] !{{играет|не играет}}",
+          "pl": "Ulubiona [[favorite]] !{{gra|nie gra}}",
+          "ko": "즐겨찾기 [[favorite]] !{{재생 중|재생 중 아님}}",
+          "ar": "المفضلة [[favorite]] !{{قيد التشغيل|ليست قيد التشغيل}}"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=speaker"
+          },
+          {
+            "type": "autocomplete",
+            "name": "favorite",
+            "title": {
+              "en": "Favourite",
+              "nl": "Favoriet",
+              "de": "Favorit",
+              "fr": "Favori",
+              "it": "Preferito",
+              "sv": "Favorit",
+              "no": "Favoritt",
+              "es": "Favorito",
+              "da": "Favorit",
+              "ru": "Избранное",
+              "pl": "Ulubiona",
+              "ko": "즐겨찾기",
+              "ar": "المفضلة"
+            },
+            "placeholder": {
+              "en": "Favourite",
+              "nl": "Favoriet",
+              "de": "Favorit",
+              "fr": "Favori",
+              "it": "Preferito",
+              "sv": "Favorit",
+              "no": "Favoritt",
+              "es": "Favorito",
+              "da": "Favorit",
+              "ru": "Избранное",
+              "pl": "Ulubiona",
+              "ko": "즐겨찾기",
+              "ar": "المفضلة"
+            }
+          }
+        ]
+      }
+    ],
+    "actions": [
+      {
+        "id": "select_source",
+        "title": {
+          "en": "Select source",
+          "nl": "Kies bron",
+          "de": "Quelle wählen",
+          "fr": "Choisir la source",
+          "it": "Scegli la sorgente",
+          "sv": "Välj källa",
+          "no": "Velg kilde",
+          "es": "Elegir la fuente",
+          "da": "Vælg kilde",
+          "ru": "Выбрать источник",
+          "pl": "Wybierz źródło",
+          "ko": "소스 선택",
+          "ar": "اختر المصدر"
+        },
+        "titleFormatted": {
+          "en": "Select source [[source]]",
+          "nl": "Kies bron [[source]]",
+          "de": "Quelle [[source]] wählen",
+          "fr": "Choisir la source [[source]]",
+          "it": "Scegli la sorgente [[source]]",
+          "sv": "Välj källa [[source]]",
+          "no": "Velg kilde [[source]]",
+          "es": "Elegir la fuente [[source]]",
+          "da": "Vælg kilde [[source]]",
+          "ru": "Выбрать источник [[source]]",
+          "pl": "Wybierz źródło [[source]]",
+          "ko": "소스 [[source]] 선택",
+          "ar": "اختر المصدر [[source]]"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=speaker"
+          },
+          {
+            "type": "autocomplete",
+            "name": "source",
+            "title": {
+              "en": "Source",
+              "nl": "Bron",
+              "de": "Quelle",
+              "fr": "Source",
+              "it": "Sorgente",
+              "sv": "Källa",
+              "no": "Kilde",
+              "es": "Fuente",
+              "da": "Kilde",
+              "ru": "Источник",
+              "pl": "Źródło",
+              "ko": "소스",
+              "ar": "المصدر"
+            },
+            "placeholder": {
+              "en": "Source",
+              "nl": "Bron",
+              "de": "Quelle",
+              "fr": "Source",
+              "it": "Sorgente",
+              "sv": "Källa",
+              "no": "Kilde",
+              "es": "Fuente",
+              "da": "Kilde",
+              "ru": "Источник",
+              "pl": "Źródło",
+              "ko": "소스",
+              "ar": "المصدر"
+            }
+          }
+        ]
+      },
+      {
+        "id": "play_preset",
+        "title": {
+          "en": "Play preset",
+          "nl": "Speel voorkeuze",
+          "de": "Senderspeicher abspielen",
+          "fr": "Lire un préréglage",
+          "it": "Riproduci preselezione",
+          "sv": "Spela förval",
+          "no": "Spill forhåndsvalg",
+          "es": "Reproducir presintonía",
+          "da": "Afspil forvalg",
+          "ru": "Включить пресет",
+          "pl": "Odtwórz pamięć",
+          "ko": "프리셋 재생",
+          "ar": "شغّل إعدادًا مسبقًا"
+        },
+        "titleFormatted": {
+          "en": "Play preset [[number]]",
+          "nl": "Speel voorkeuze [[number]]",
+          "de": "Senderspeicher [[number]] abspielen",
+          "fr": "Lire le préréglage [[number]]",
+          "it": "Riproduci preselezione [[number]]",
+          "sv": "Spela förval [[number]]",
+          "no": "Spill forhåndsvalg [[number]]",
+          "es": "Reproducir presintonía [[number]]",
+          "da": "Afspil forvalg [[number]]",
+          "ru": "Включить пресет [[number]]",
+          "pl": "Odtwórz pamięć [[number]]",
+          "ko": "프리셋 [[number]] 재생",
+          "ar": "شغّل الإعداد المسبق [[number]]"
+        },
+        "hint": {
+          "en": "Same as pressing a preset button on the remote or in the app.",
+          "nl": "Hetzelfde als een voorkeuzetoets op de afstandsbediening of in de app.",
+          "de": "Wie eine Speichertaste auf der Fernbedienung oder in der App.",
+          "fr": "Comme une touche de préréglage sur la télécommande ou dans l'app.",
+          "it": "Come un tasto di preselezione sul telecomando o nell'app.",
+          "sv": "Som en förvalsknapp på fjärrkontrollen eller i appen.",
+          "no": "Som en forhåndsvalgknapp på fjernkontrollen eller i appen.",
+          "es": "Igual que un botón de presintonía en el mando o en la app.",
+          "da": "Som en forvalgsknap på fjernbetjeningen eller i appen.",
+          "ru": "Как кнопка пресета на пульте или в приложении.",
+          "pl": "Jak przycisk pamięci na pilocie lub w aplikacji.",
+          "ko": "리모컨이나 앱의 프리셋 버튼과 같습니다.",
+          "ar": "مثل زر الإعداد المسبق في جهاز التحكم أو في التطبيق."
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=speaker"
+          },
+          {
+            "type": "number",
+            "name": "number",
+            "title": {
+              "en": "Number",
+              "nl": "Nummer",
+              "de": "Nummer",
+              "fr": "Numéro",
+              "it": "Numero",
+              "sv": "Nummer",
+              "no": "Nummer",
+              "es": "Número",
+              "da": "Nummer",
+              "ru": "Номер",
+              "pl": "Numer",
+              "ko": "번호",
+              "ar": "الرقم"
+            },
+            "min": 1,
+            "max": 6,
+            "step": 1,
+            "placeholder": {
+              "en": "1",
+              "nl": "1",
+              "de": "1",
+              "fr": "1",
+              "it": "1",
+              "sv": "1",
+              "no": "1",
+              "es": "1",
+              "da": "1",
+              "ru": "1",
+              "pl": "1",
+              "ko": "1",
+              "ar": "1"
+            }
+          }
+        ]
+      },
+      {
+        "id": "fm_station",
+        "title": {
+          "en": "FM: next or previous station",
+          "nl": "FM: volgende of vorige zender",
+          "de": "UKW: nächster oder vorheriger Sender",
+          "fr": "FM : station suivante ou précédente",
+          "it": "FM: stazione successiva o precedente",
+          "sv": "FM: nästa eller föregående station",
+          "no": "FM: neste eller forrige stasjon",
+          "es": "FM: emisora siguiente o anterior",
+          "da": "FM: næste eller forrige station",
+          "ru": "FM: следующая или предыдущая станция",
+          "pl": "FM: następna lub poprzednia stacja",
+          "ko": "FM: 다음 또는 이전 방송국",
+          "ar": "FM: المحطة التالية أو السابقة"
+        },
+        "titleFormatted": {
+          "en": "FM: [[direction]] station",
+          "nl": "FM: [[direction]] zender",
+          "de": "UKW: [[direction]] Sender",
+          "fr": "FM : station [[direction]]",
+          "it": "FM: stazione [[direction]]",
+          "sv": "FM: [[direction]] station",
+          "no": "FM: [[direction]] stasjon",
+          "es": "FM: emisora [[direction]]",
+          "da": "FM: [[direction]] station",
+          "ru": "FM: [[direction]] станция",
+          "pl": "FM: [[direction]] stacja",
+          "ko": "FM: [[direction]] 방송국",
+          "ar": "FM: المحطة [[direction]]"
+        },
+        "hint": {
+          "en": "Switches to FM radio first when needed.",
+          "nl": "Schakelt eerst naar FM-radio als dat nodig is.",
+          "de": "Schaltet bei Bedarf zuerst auf UKW-Radio.",
+          "fr": "Passe d'abord à la radio FM si nécessaire.",
+          "it": "Passa prima alla radio FM se necessario.",
+          "sv": "Byter först till FM-radio vid behov.",
+          "no": "Bytter først til FM-radio ved behov.",
+          "es": "Cambia primero a la radio FM si es necesario.",
+          "da": "Skifter først til FM-radio, hvis det er nødvendigt.",
+          "ru": "При необходимости сначала переключается на FM-радио.",
+          "pl": "W razie potrzeby najpierw przełącza na radio FM.",
+          "ko": "필요하면 먼저 FM 라디오로 전환합니다.",
+          "ar": "ينتقل أولًا إلى راديو FM عند الحاجة."
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=speaker"
+          },
+          {
+            "type": "dropdown",
+            "name": "direction",
+            "title": {
+              "en": "Direction",
+              "nl": "Richting",
+              "de": "Richtung",
+              "fr": "Direction",
+              "it": "Direzione",
+              "sv": "Riktning",
+              "no": "Retning",
+              "es": "Dirección",
+              "da": "Retning",
+              "ru": "Направление",
+              "pl": "Kierunek",
+              "ko": "방향",
+              "ar": "الاتجاه"
+            },
+            "values": [
+              {
+                "id": "up",
+                "label": {
+                  "en": "next",
+                  "nl": "volgende",
+                  "de": "nächster",
+                  "fr": "suivante",
+                  "it": "successiva",
+                  "sv": "nästa",
+                  "no": "neste",
+                  "es": "siguiente",
+                  "da": "næste",
+                  "ru": "следующая",
+                  "pl": "następna",
+                  "ko": "다음",
+                  "ar": "التالية"
+                }
+              },
+              {
+                "id": "down",
+                "label": {
+                  "en": "previous",
+                  "nl": "vorige",
+                  "de": "vorheriger",
+                  "fr": "précédente",
+                  "it": "precedente",
+                  "sv": "föregående",
+                  "no": "forrige",
+                  "es": "anterior",
+                  "da": "forrige",
+                  "ru": "предыдущая",
+                  "pl": "poprzednia",
+                  "ko": "이전",
+                  "ar": "السابقة"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "play_station",
+        "title": {
+          "en": "Play a station",
+          "nl": "Speel een zender",
+          "de": "Sender abspielen",
+          "fr": "Lire une station",
+          "it": "Riproduci una stazione",
+          "sv": "Spela en station",
+          "no": "Spill en stasjon",
+          "es": "Reproducir una emisora",
+          "da": "Afspil en station",
+          "ru": "Включить станцию",
+          "pl": "Odtwórz stację",
+          "ko": "방송국 재생",
+          "ar": "شغّل محطة"
+        },
+        "titleFormatted": {
+          "en": "Play station [[station]]",
+          "nl": "Speel zender [[station]]",
+          "de": "Sender [[station]] abspielen",
+          "fr": "Lire la station [[station]]",
+          "it": "Riproduci la stazione [[station]]",
+          "sv": "Spela station [[station]]",
+          "no": "Spill stasjon [[station]]",
+          "es": "Reproducir la emisora [[station]]",
+          "da": "Afspil station [[station]]",
+          "ru": "Включить станцию [[station]]",
+          "pl": "Odtwórz stację [[station]]",
+          "ko": "방송국 [[station]] 재생",
+          "ar": "شغّل المحطة [[station]]"
+        },
+        "hint": {
+          "en": "Search the open Radio Browser database (Belgian stations first) and play the stream.",
+          "nl": "Zoek in de open Radio Browser-databank (eerst Belgische zenders) en speel de stream.",
+          "de": "In der offenen Radio-Browser-Datenbank suchen (belgische Sender zuerst) und den Stream abspielen.",
+          "fr": "Cherchez dans la base ouverte Radio Browser (stations belges en premier) et lisez le flux.",
+          "it": "Cerca nel database aperto Radio Browser (prima le stazioni belghe) e riproduci lo stream.",
+          "sv": "Sök i den öppna databasen Radio Browser (belgiska stationer först) och spela strömmen.",
+          "no": "Søk i den åpne databasen Radio Browser (belgiske stasjoner først) og spill strømmen.",
+          "es": "Busca en la base de datos abierta Radio Browser (primero emisoras belgas) y reproduce la emisión.",
+          "da": "Søg i den åbne Radio Browser-database (belgiske stationer først) og afspil streamen.",
+          "ru": "Поиск в открытой базе Radio Browser (сначала бельгийские станции) и воспроизведение потока.",
+          "pl": "Szukaj w otwartej bazie Radio Browser (najpierw stacje belgijskie) i odtwórz strumień.",
+          "ko": "공개 Radio Browser 데이터베이스에서 검색(벨기에 방송국 우선)하고 스트림을 재생합니다.",
+          "ar": "ابحث في قاعدة بيانات Radio Browser المفتوحة (المحطات البلجيكية أولًا) وشغّل البث."
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=speaker"
+          },
+          {
+            "type": "autocomplete",
+            "name": "station",
+            "title": {
+              "en": "Station",
+              "nl": "Zender",
+              "de": "Sender",
+              "fr": "Station",
+              "it": "Stazione",
+              "sv": "Station",
+              "no": "Stasjon",
+              "es": "Emisora",
+              "da": "Station",
+              "ru": "Станция",
+              "pl": "Stacja",
+              "ko": "방송국",
+              "ar": "المحطة"
+            },
+            "placeholder": {
+              "en": "Station",
+              "nl": "Zender",
+              "de": "Sender",
+              "fr": "Station",
+              "it": "Stazione",
+              "sv": "Station",
+              "no": "Stasjon",
+              "es": "Emisora",
+              "da": "Station",
+              "ru": "Станция",
+              "pl": "Stacja",
+              "ko": "방송국",
+              "ar": "المحطة"
+            }
+          }
+        ]
+      },
+      {
+        "id": "play_favorite",
+        "title": {
+          "en": "Play a favourite",
+          "nl": "Speel een favoriet",
+          "de": "Favorit abspielen",
+          "fr": "Lire un favori",
+          "it": "Riproduci un preferito",
+          "sv": "Spela en favorit",
+          "no": "Spill en favoritt",
+          "es": "Reproducir un favorito",
+          "da": "Afspil en favorit",
+          "ru": "Включить избранное",
+          "pl": "Odtwórz ulubioną",
+          "ko": "즐겨찾기 재생",
+          "ar": "شغّل مفضلة"
+        },
+        "titleFormatted": {
+          "en": "Play favourite [[favorite]]",
+          "nl": "Speel favoriet [[favorite]]",
+          "de": "Favorit [[favorite]] abspielen",
+          "fr": "Lire le favori [[favorite]]",
+          "it": "Riproduci il preferito [[favorite]]",
+          "sv": "Spela favorit [[favorite]]",
+          "no": "Spill favoritt [[favorite]]",
+          "es": "Reproducir el favorito [[favorite]]",
+          "da": "Afspil favorit [[favorite]]",
+          "ru": "Включить избранное [[favorite]]",
+          "pl": "Odtwórz ulubioną [[favorite]]",
+          "ko": "즐겨찾기 [[favorite]] 재생",
+          "ar": "شغّل المفضلة [[favorite]]"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=speaker"
+          },
+          {
+            "type": "autocomplete",
+            "name": "favorite",
+            "title": {
+              "en": "Favourite",
+              "nl": "Favoriet",
+              "de": "Favorit",
+              "fr": "Favori",
+              "it": "Preferito",
+              "sv": "Favorit",
+              "no": "Favoritt",
+              "es": "Favorito",
+              "da": "Favorit",
+              "ru": "Избранное",
+              "pl": "Ulubiona",
+              "ko": "즐겨찾기",
+              "ar": "المفضلة"
+            },
+            "placeholder": {
+              "en": "Favourite",
+              "nl": "Favoriet",
+              "de": "Favorit",
+              "fr": "Favori",
+              "it": "Preferito",
+              "sv": "Favorit",
+              "no": "Favoritt",
+              "es": "Favorito",
+              "da": "Favorit",
+              "ru": "Избранное",
+              "pl": "Ulubiona",
+              "ko": "즐겨찾기",
+              "ar": "المفضلة"
+            }
+          }
+        ]
+      },
+      {
+        "id": "save_favorite",
+        "title": {
+          "en": "Save what is playing as a favourite",
+          "nl": "Bewaar wat er speelt als favoriet",
+          "de": "Aktuellen Stream als Favorit speichern",
+          "fr": "Enregistrer la lecture en cours comme favori",
+          "it": "Salva ciò che è in riproduzione come preferito",
+          "sv": "Spara det som spelas som favorit",
+          "no": "Lagre det som spilles som favoritt",
+          "es": "Guardar lo que suena como favorito",
+          "da": "Gem det, der spilles, som favorit",
+          "ru": "Сохранить текущий поток в избранное",
+          "pl": "Zapisz to, co gra, jako ulubioną",
+          "ko": "재생 중인 항목을 즐겨찾기에 저장",
+          "ar": "احفظ ما يُشغَّل الآن كمفضلة"
+        },
+        "titleFormatted": {
+          "en": "Save what is playing as a favourite, named [[name]]",
+          "nl": "Bewaar wat er speelt als favoriet, met naam [[name]]",
+          "de": "Aktuellen Stream als Favorit speichern, Name [[name]]",
+          "fr": "Enregistrer la lecture en cours comme favori, nommé [[name]]",
+          "it": "Salva ciò che è in riproduzione come preferito, con nome [[name]]",
+          "sv": "Spara det som spelas som favorit, med namnet [[name]]",
+          "no": "Lagre det som spilles som favoritt, med navnet [[name]]",
+          "es": "Guardar lo que suena como favorito, con el nombre [[name]]",
+          "da": "Gem det, der spilles, som favorit med navnet [[name]]",
+          "ru": "Сохранить текущий поток в избранное с названием [[name]]",
+          "pl": "Zapisz to, co gra, jako ulubioną o nazwie [[name]]",
+          "ko": "재생 중인 항목을 [[name]] 이름으로 즐겨찾기에 저장",
+          "ar": "احفظ ما يُشغَّل الآن كمفضلة باسم [[name]]"
+        },
+        "hint": {
+          "en": "Works for internet radio and streams; leave the name empty to use the station name.",
+          "nl": "Werkt voor internetradio en streams; laat de naam leeg om de zendernaam te gebruiken.",
+          "de": "Funktioniert für Internetradio und Streams; Name leer lassen, um den Sendernamen zu verwenden.",
+          "fr": "Fonctionne pour la radio internet et les flux ; laissez le nom vide pour utiliser le nom de la station.",
+          "it": "Funziona per radio internet e stream; lascia vuoto il nome per usare quello della stazione.",
+          "sv": "Fungerar för internetradio och strömmar; lämna namnet tomt för att använda stationens namn.",
+          "no": "Fungerer for nettradio og strømmer; la navnet stå tomt for å bruke stasjonsnavnet.",
+          "es": "Funciona con radio por internet y emisiones; deja el nombre vacío para usar el de la emisora.",
+          "da": "Virker for netradio og streams; lad navnet være tomt for at bruge stationens navn.",
+          "ru": "Работает для интернет-радио и потоков; оставьте название пустым, чтобы использовать название станции.",
+          "pl": "Działa dla radia internetowego i strumieni; zostaw nazwę pustą, aby użyć nazwy stacji.",
+          "ko": "인터넷 라디오와 스트림에서 작동하며, 이름을 비워 두면 방송국 이름을 사용합니다.",
+          "ar": "يعمل مع راديو الإنترنت والبث؛ اترك الاسم فارغًا لاستخدام اسم المحطة."
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=speaker"
+          },
+          {
+            "type": "text",
+            "name": "name",
+            "title": {
+              "en": "Name (optional)",
+              "nl": "Naam (optioneel)",
+              "de": "Name (optional)",
+              "fr": "Nom (facultatif)",
+              "it": "Nome (facoltativo)",
+              "sv": "Namn (valfritt)",
+              "no": "Navn (valgfritt)",
+              "es": "Nombre (opcional)",
+              "da": "Navn (valgfrit)",
+              "ru": "Название (необязательно)",
+              "pl": "Nazwa (opcjonalnie)",
+              "ko": "이름(선택 사항)",
+              "ar": "الاسم (اختياري)"
+            },
+            "required": false,
+            "placeholder": {
+              "en": "Name (optional)",
+              "nl": "Naam (optioneel)",
+              "de": "Name (optional)",
+              "fr": "Nom (facultatif)",
+              "it": "Nome (facoltativo)",
+              "sv": "Namn (valfritt)",
+              "no": "Navn (valgfritt)",
+              "es": "Nombre (opcional)",
+              "da": "Navn (valgfrit)",
+              "ru": "Название (необязательно)",
+              "pl": "Nazwa (opcjonalnie)",
+              "ko": "이름(선택 사항)",
+              "ar": "الاسم (اختياري)"
+            }
+          }
+        ],
+        "tokens": [
+          {
+            "name": "favorite",
+            "type": "string",
+            "title": {
+              "en": "Favourite",
+              "nl": "Favoriet",
+              "de": "Favorit",
+              "fr": "Favori",
+              "it": "Preferito",
+              "sv": "Favorit",
+              "no": "Favoritt",
+              "es": "Favorito",
+              "da": "Favorit",
+              "ru": "Избранное",
+              "pl": "Ulubiona",
+              "ko": "즐겨찾기",
+              "ar": "المفضلة"
+            },
+            "example": "Nostalgie"
+          }
+        ]
+      },
+      {
+        "id": "add_favorite",
+        "title": {
+          "en": "Add a station to the favourites",
+          "nl": "Voeg een zender toe aan de favorieten",
+          "de": "Sender zu den Favoriten hinzufügen",
+          "fr": "Ajouter une station aux favoris",
+          "it": "Aggiungi una stazione ai preferiti",
+          "sv": "Lägg till en station i favoriterna",
+          "no": "Legg til en stasjon i favorittene",
+          "es": "Añadir una emisora a favoritos",
+          "da": "Føj en station til favoritterne",
+          "ru": "Добавить станцию в избранное",
+          "pl": "Dodaj stację do ulubionych",
+          "ko": "방송국을 즐겨찾기에 추가",
+          "ar": "أضف محطة إلى المفضلة"
+        },
+        "titleFormatted": {
+          "en": "Add station [[station]] to the favourites",
+          "nl": "Voeg zender [[station]] toe aan de favorieten",
+          "de": "Sender [[station]] zu den Favoriten hinzufügen",
+          "fr": "Ajouter la station [[station]] aux favoris",
+          "it": "Aggiungi la stazione [[station]] ai preferiti",
+          "sv": "Lägg till station [[station]] i favoriterna",
+          "no": "Legg til stasjon [[station]] i favorittene",
+          "es": "Añadir la emisora [[station]] a favoritos",
+          "da": "Føj station [[station]] til favoritterne",
+          "ru": "Добавить станцию [[station]] в избранное",
+          "pl": "Dodaj stację [[station]] do ulubionych",
+          "ko": "방송국 [[station]]을(를) 즐겨찾기에 추가",
+          "ar": "أضف المحطة [[station]] إلى المفضلة"
+        },
+        "hint": {
+          "en": "Search the open Radio Browser database (Belgian stations first) and play the stream.",
+          "nl": "Zoek in de open Radio Browser-databank (eerst Belgische zenders) en speel de stream.",
+          "de": "In der offenen Radio-Browser-Datenbank suchen (belgische Sender zuerst) und den Stream abspielen.",
+          "fr": "Cherchez dans la base ouverte Radio Browser (stations belges en premier) et lisez le flux.",
+          "it": "Cerca nel database aperto Radio Browser (prima le stazioni belghe) e riproduci lo stream.",
+          "sv": "Sök i den öppna databasen Radio Browser (belgiska stationer först) och spela strömmen.",
+          "no": "Søk i den åpne databasen Radio Browser (belgiske stasjoner først) og spill strømmen.",
+          "es": "Busca en la base de datos abierta Radio Browser (primero emisoras belgas) y reproduce la emisión.",
+          "da": "Søg i den åbne Radio Browser-database (belgiske stationer først) og afspil streamen.",
+          "ru": "Поиск в открытой базе Radio Browser (сначала бельгийские станции) и воспроизведение потока.",
+          "pl": "Szukaj w otwartej bazie Radio Browser (najpierw stacje belgijskie) i odtwórz strumień.",
+          "ko": "공개 Radio Browser 데이터베이스에서 검색(벨기에 방송국 우선)하고 스트림을 재생합니다.",
+          "ar": "ابحث في قاعدة بيانات Radio Browser المفتوحة (المحطات البلجيكية أولًا) وشغّل البث."
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=speaker"
+          },
+          {
+            "type": "autocomplete",
+            "name": "station",
+            "title": {
+              "en": "Station",
+              "nl": "Zender",
+              "de": "Sender",
+              "fr": "Station",
+              "it": "Stazione",
+              "sv": "Station",
+              "no": "Stasjon",
+              "es": "Emisora",
+              "da": "Station",
+              "ru": "Станция",
+              "pl": "Stacja",
+              "ko": "방송국",
+              "ar": "المحطة"
+            },
+            "placeholder": {
+              "en": "Station",
+              "nl": "Zender",
+              "de": "Sender",
+              "fr": "Station",
+              "it": "Stazione",
+              "sv": "Station",
+              "no": "Stasjon",
+              "es": "Emisora",
+              "da": "Station",
+              "ru": "Станция",
+              "pl": "Stacja",
+              "ko": "방송국",
+              "ar": "المحطة"
+            }
+          }
+        ]
+      },
+      {
+        "id": "remove_favorite",
+        "title": {
+          "en": "Remove a favourite",
+          "nl": "Verwijder een favoriet",
+          "de": "Favorit entfernen",
+          "fr": "Supprimer un favori",
+          "it": "Rimuovi un preferito",
+          "sv": "Ta bort en favorit",
+          "no": "Fjern en favoritt",
+          "es": "Quitar un favorito",
+          "da": "Fjern en favorit",
+          "ru": "Удалить из избранного",
+          "pl": "Usuń ulubioną",
+          "ko": "즐겨찾기 삭제",
+          "ar": "احذف مفضلة"
+        },
+        "titleFormatted": {
+          "en": "Remove favourite [[favorite]]",
+          "nl": "Verwijder favoriet [[favorite]]",
+          "de": "Favorit [[favorite]] entfernen",
+          "fr": "Supprimer le favori [[favorite]]",
+          "it": "Rimuovi il preferito [[favorite]]",
+          "sv": "Ta bort favorit [[favorite]]",
+          "no": "Fjern favoritt [[favorite]]",
+          "es": "Quitar el favorito [[favorite]]",
+          "da": "Fjern favorit [[favorite]]",
+          "ru": "Удалить из избранного [[favorite]]",
+          "pl": "Usuń ulubioną [[favorite]]",
+          "ko": "즐겨찾기 [[favorite]] 삭제",
+          "ar": "احذف المفضلة [[favorite]]"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=speaker"
+          },
+          {
+            "type": "autocomplete",
+            "name": "favorite",
+            "title": {
+              "en": "Favourite",
+              "nl": "Favoriet",
+              "de": "Favorit",
+              "fr": "Favori",
+              "it": "Preferito",
+              "sv": "Favorit",
+              "no": "Favoritt",
+              "es": "Favorito",
+              "da": "Favorit",
+              "ru": "Избранное",
+              "pl": "Ulubiona",
+              "ko": "즐겨찾기",
+              "ar": "المفضلة"
+            },
+            "placeholder": {
+              "en": "Favourite",
+              "nl": "Favoriet",
+              "de": "Favorit",
+              "fr": "Favori",
+              "it": "Preferito",
+              "sv": "Favorit",
+              "no": "Favoritt",
+              "es": "Favorito",
+              "da": "Favorit",
+              "ru": "Избранное",
+              "pl": "Ulubiona",
+              "ko": "즐겨찾기",
+              "ar": "المفضلة"
+            }
+          }
+        ]
+      },
+      {
+        "id": "play_url",
+        "title": {
+          "en": "Play a stream (URL)",
+          "nl": "Speel een stream (URL)",
+          "de": "Stream abspielen (URL)",
+          "fr": "Lire un flux (URL)",
+          "it": "Riproduci uno stream (URL)",
+          "sv": "Spela en ström (URL)",
+          "no": "Spill en strøm (URL)",
+          "es": "Reproducir una emisión (URL)",
+          "da": "Afspil en stream (URL)",
+          "ru": "Воспроизвести поток (URL)",
+          "pl": "Odtwórz strumień (URL)",
+          "ko": "스트림 재생 (URL)",
+          "ar": "شغّل بثًا (URL)"
+        },
+        "titleFormatted": {
+          "en": "Play stream [[url]]",
+          "nl": "Speel stream [[url]]",
+          "de": "Stream [[url]] abspielen",
+          "fr": "Lire le flux [[url]]",
+          "it": "Riproduci lo stream [[url]]",
+          "sv": "Spela ström [[url]]",
+          "no": "Spill strøm [[url]]",
+          "es": "Reproducir la emisión [[url]]",
+          "da": "Afspil stream [[url]]",
+          "ru": "Воспроизвести поток [[url]]",
+          "pl": "Odtwórz strumień [[url]]",
+          "ko": "스트림 [[url]] 재생",
+          "ar": "شغّل البث [[url]]"
+        },
+        "hint": {
+          "en": "A direct link to an internet radio stream or audio file (http or https).",
+          "nl": "Een directe link naar een internetradiostream of audiobestand (http of https).",
+          "de": "Ein direkter Link zu einem Internetradio-Stream oder einer Audiodatei (http oder https).",
+          "fr": "Un lien direct vers un flux de radio internet ou un fichier audio (http ou https).",
+          "it": "Un link diretto a uno stream di radio internet o a un file audio (http o https).",
+          "sv": "En direktlänk till en internetradioström eller ljudfil (http eller https).",
+          "no": "En direkte lenke til en nettradiostrøm eller lydfil (http eller https).",
+          "es": "Un enlace directo a una emisión de radio por internet o a un archivo de audio (http o https).",
+          "da": "Et direkte link til en netradiostream eller lydfil (http eller https).",
+          "ru": "Прямая ссылка на поток интернет-радио или аудиофайл (http или https).",
+          "pl": "Bezpośredni link do strumienia radia internetowego lub pliku audio (http lub https).",
+          "ko": "인터넷 라디오 스트림이나 오디오 파일의 직접 링크(http 또는 https).",
+          "ar": "رابط مباشر لبث راديو إنترنت أو ملف صوتي (http أو https)."
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=speaker"
+          },
+          {
+            "type": "text",
+            "name": "url",
+            "title": {
+              "en": "URL",
+              "nl": "URL",
+              "de": "URL",
+              "fr": "URL",
+              "it": "URL",
+              "sv": "URL",
+              "no": "URL",
+              "es": "URL",
+              "da": "URL",
+              "ru": "URL",
+              "pl": "URL",
+              "ko": "URL",
+              "ar": "URL"
+            },
+            "placeholder": {
+              "en": "https://",
+              "nl": "https://",
+              "de": "https://",
+              "fr": "https://",
+              "it": "https://",
+              "sv": "https://",
+              "no": "https://",
+              "es": "https://",
+              "da": "https://",
+              "ru": "https://",
+              "pl": "https://",
+              "ko": "https://",
+              "ar": "https://"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "drivers": [
+    {
+      "name": {
+        "en": "ON.EARZ speaker",
+        "nl": "ON.EARZ-speaker",
+        "de": "ON.EARZ-Lautsprecher",
+        "fr": "Enceinte ON.EARZ",
+        "it": "Altoparlante ON.EARZ",
+        "sv": "ON.EARZ-högtalare",
+        "no": "ON.EARZ-høyttaler",
+        "es": "Altavoz ON.EARZ",
+        "da": "ON.EARZ-højttaler",
+        "ru": "Колонка ON.EARZ",
+        "pl": "Głośnik ON.EARZ",
+        "ko": "ON.EARZ 스피커",
+        "ar": "مكبر صوت ON.EARZ"
+      },
+      "class": "speaker",
+      "capabilities": [
+        "volume_set",
+        "volume_mute",
+        "speaker_playing",
+        "speaker_prev",
+        "speaker_next",
+        "speaker_track",
+        "speaker_artist",
+        "speaker_album",
+        "onearz_source",
+        "onearz_service",
+        "onearz_favorite",
+        "onearz_preset"
+      ],
+      "capabilitiesOptions": {
+        "volume_set": {
+          "decimals": 2
+        }
+      },
+      "platforms": [
+        "local"
+      ],
+      "connectivity": [
+        "lan"
+      ],
+      "images": {
+        "small": "/drivers/speaker/assets/images/small.png",
+        "large": "/drivers/speaker/assets/images/large.png",
+        "xlarge": "/drivers/speaker/assets/images/xlarge.png"
+      },
+      "pair": [
+        {
+          "id": "start"
+        }
+      ],
+      "repair": [
+        {
+          "id": "repair"
+        }
+      ],
+      "id": "speaker",
+      "settings": [
+        {
+          "type": "group",
+          "label": {
+            "en": "Connection",
+            "nl": "Verbinding",
+            "de": "Verbindung",
+            "fr": "Connexion",
+            "it": "Connessione",
+            "sv": "Anslutning",
+            "no": "Tilkobling",
+            "es": "Conexión",
+            "da": "Forbindelse",
+            "ru": "Подключение",
+            "pl": "Połączenie",
+            "ko": "연결",
+            "ar": "الاتصال"
+          },
+          "children": [
+            {
+              "id": "ip",
+              "type": "text",
+              "label": {
+                "en": "IP address",
+                "nl": "IP-adres",
+                "de": "IP-Adresse",
+                "fr": "Adresse IP",
+                "it": "Indirizzo IP",
+                "sv": "IP-adress",
+                "no": "IP-adresse",
+                "es": "Dirección IP",
+                "da": "IP-adresse",
+                "ru": "IP-адрес",
+                "pl": "Adres IP",
+                "ko": "IP 주소",
+                "ar": "عنوان IP"
+              },
+              "value": "",
+              "hint": {
+                "en": "Found automatically via UPnP. When the speaker gets a new address it is updated by itself.",
+                "nl": "Automatisch gevonden via UPnP. Krijgt de speaker een nieuw adres, dan wordt dit vanzelf bijgewerkt.",
+                "de": "Wird automatisch über UPnP gefunden. Erhält der Lautsprecher eine neue Adresse, wird sie von selbst aktualisiert.",
+                "fr": "Trouvée automatiquement via UPnP. Si l'enceinte obtient une nouvelle adresse, elle est mise à jour automatiquement.",
+                "it": "Trovato automaticamente tramite UPnP. Se l'altoparlante riceve un nuovo indirizzo, viene aggiornato da solo.",
+                "sv": "Hittas automatiskt via UPnP. Får högtalaren en ny adress uppdateras den av sig själv.",
+                "no": "Finnes automatisk via UPnP. Får høyttaleren en ny adresse, oppdateres den av seg selv.",
+                "es": "Se encuentra automáticamente mediante UPnP. Si el altavoz obtiene una nueva dirección, se actualiza sola.",
+                "da": "Findes automatisk via UPnP. Får højttaleren en ny adresse, opdateres den af sig selv.",
+                "ru": "Определяется автоматически через UPnP. Если колонка получит новый адрес, он обновится сам.",
+                "pl": "Wykrywany automatycznie przez UPnP. Gdy głośnik otrzyma nowy adres, zostanie on zaktualizowany automatycznie.",
+                "ko": "UPnP로 자동으로 찾습니다. 스피커가 새 주소를 받으면 자동으로 업데이트됩니다.",
+                "ar": "يُعثر عليه تلقائيًا عبر UPnP. وإذا حصل مكبر الصوت على عنوان جديد فسيُحدَّث تلقائيًا."
+              }
+            },
+            {
+              "id": "poll_interval",
+              "type": "number",
+              "label": {
+                "en": "Refresh every (seconds)",
+                "nl": "Vernieuwen elke (seconden)",
+                "de": "Aktualisieren alle (Sekunden)",
+                "fr": "Actualiser toutes les (secondes)",
+                "it": "Aggiorna ogni (secondi)",
+                "sv": "Uppdatera var (sekunder)",
+                "no": "Oppdater hvert (sekunder)",
+                "es": "Actualizar cada (segundos)",
+                "da": "Opdater hvert (sekunder)",
+                "ru": "Обновлять каждые (секунд)",
+                "pl": "Odświeżaj co (sekundy)",
+                "ko": "새로고침 간격(초)",
+                "ar": "التحديث كل (ثوانٍ)"
+              },
+              "value": 5,
+              "min": 2,
+              "max": 60,
+              "units": {
+                "en": "s",
+                "nl": "s",
+                "de": "s",
+                "fr": "s",
+                "it": "s",
+                "sv": "s",
+                "no": "s",
+                "es": "s",
+                "da": "s",
+                "ru": "s",
+                "pl": "s",
+                "ko": "s",
+                "ar": "s"
+              },
+              "hint": {
+                "en": "How often Homey asks the speaker what it is doing.",
+                "nl": "Hoe vaak Homey de speaker vraagt wat hij aan het doen is.",
+                "de": "Wie oft Homey den Lautsprecher fragt, was er gerade tut.",
+                "fr": "À quelle fréquence Homey demande à l'enceinte ce qu'elle fait.",
+                "it": "Ogni quanto Homey chiede all'altoparlante cosa sta facendo.",
+                "sv": "Hur ofta Homey frågar högtalaren vad den gör.",
+                "no": "Hvor ofte Homey spør høyttaleren hva den gjør.",
+                "es": "Con qué frecuencia Homey pregunta al altavoz qué está haciendo.",
+                "da": "Hvor ofte Homey spørger højttaleren, hvad den laver.",
+                "ru": "Как часто Homey спрашивает колонку, что она делает.",
+                "pl": "Jak często Homey pyta głośnik, co robi.",
+                "ko": "Homey가 스피커 상태를 확인하는 주기입니다.",
+                "ar": "عدد مرات سؤال Homey لمكبر الصوت عمّا يفعله."
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "widgets": {
+    "remote": {
+      "name": {
+        "en": "ON.EARZ remote",
+        "nl": "ON.EARZ-bediening",
+        "de": "ON.EARZ-Fernbedienung",
+        "fr": "Télécommande ON.EARZ",
+        "it": "Telecomando ON.EARZ",
+        "sv": "ON.EARZ-fjärrkontroll",
+        "no": "ON.EARZ-fjernkontroll",
+        "es": "Mando ON.EARZ",
+        "da": "ON.EARZ-fjernbetjening",
+        "ru": "Пульт ON.EARZ",
+        "pl": "Pilot ON.EARZ",
+        "ko": "ON.EARZ 리모컨",
+        "ar": "جهاز تحكم ON.EARZ"
+      },
+      "height": 420,
+      "transparent": false,
+      "settings": [
+        {
+          "id": "speaker",
+          "type": "autocomplete",
+          "title": {
+            "en": "Speaker",
+            "nl": "Speaker",
+            "de": "Lautsprecher",
+            "fr": "Enceinte",
+            "it": "Altoparlante",
+            "sv": "Högtalare",
+            "no": "Høyttaler",
+            "es": "Altavoz",
+            "da": "Højttaler",
+            "ru": "Колонка",
+            "pl": "Głośnik",
+            "ko": "스피커",
+            "ar": "مكبر الصوت"
+          }
+        }
+      ],
+      "api": {
+        "getState": {
+          "method": "GET",
+          "path": "/state"
+        },
+        "action": {
+          "method": "POST",
+          "path": "/action"
+        },
+        "search": {
+          "method": "GET",
+          "path": "/search"
+        },
+        "addFavorite": {
+          "method": "POST",
+          "path": "/favorites"
+        }
+      },
+      "id": "remote"
+    }
+  },
+  "capabilities": {
+    "onearz_favorite": {
+      "type": "enum",
+      "title": {
+        "en": "Favourites",
+        "nl": "Favorieten",
+        "de": "Favoriten",
+        "fr": "Favoris",
+        "it": "Preferiti",
+        "sv": "Favoriter",
+        "no": "Favoritter",
+        "es": "Favoritos",
+        "da": "Favoritter",
+        "ru": "Избранное",
+        "pl": "Ulubione",
+        "ko": "즐겨찾기",
+        "ar": "المفضلة"
+      },
+      "getable": true,
+      "setable": true,
+      "uiComponent": "picker",
+      "icon": "/assets/favorite.svg",
+      "insights": false,
+      "values": [
+        {
+          "id": "none",
+          "title": {
+            "en": "No favourites yet",
+            "nl": "Nog geen favorieten",
+            "de": "Noch keine Favoriten",
+            "fr": "Aucun favori pour le moment",
+            "it": "Ancora nessun preferito",
+            "sv": "Inga favoriter än",
+            "no": "Ingen favoritter ennå",
+            "es": "Aún no hay favoritos",
+            "da": "Ingen favoritter endnu",
+            "ru": "Пока нет избранного",
+            "pl": "Brak ulubionych",
+            "ko": "즐겨찾기가 아직 없음",
+            "ar": "لا توجد مفضلات بعد"
+          }
+        }
+      ]
+    },
+    "onearz_preset": {
+      "type": "enum",
+      "title": {
+        "en": "Presets",
+        "nl": "Voorkeuzes",
+        "de": "Senderspeicher",
+        "fr": "Préréglages",
+        "it": "Preselezioni",
+        "sv": "Förval",
+        "no": "Forhåndsvalg",
+        "es": "Presintonías",
+        "da": "Forvalg",
+        "ru": "Пресеты",
+        "pl": "Pamięci",
+        "ko": "프리셋",
+        "ar": "الإعدادات المسبقة"
+      },
+      "getable": true,
+      "setable": true,
+      "uiComponent": "picker",
+      "icon": "/assets/preset.svg",
+      "insights": false,
+      "values": [
+        {
+          "id": "p1",
+          "title": {
+            "en": "Preset 1",
+            "nl": "Voorkeuze 1",
+            "de": "Senderspeicher 1",
+            "fr": "Préréglage 1",
+            "it": "Preselezione 1",
+            "sv": "Förval 1",
+            "no": "Forhåndsvalg 1",
+            "es": "Presintonía 1",
+            "da": "Forvalg 1",
+            "ru": "Пресет 1",
+            "pl": "Pamięć 1",
+            "ko": "프리셋 1",
+            "ar": "الإعداد المسبق 1"
+          }
+        },
+        {
+          "id": "p2",
+          "title": {
+            "en": "Preset 2",
+            "nl": "Voorkeuze 2",
+            "de": "Senderspeicher 2",
+            "fr": "Préréglage 2",
+            "it": "Preselezione 2",
+            "sv": "Förval 2",
+            "no": "Forhåndsvalg 2",
+            "es": "Presintonía 2",
+            "da": "Forvalg 2",
+            "ru": "Пресет 2",
+            "pl": "Pamięć 2",
+            "ko": "프리셋 2",
+            "ar": "الإعداد المسبق 2"
+          }
+        },
+        {
+          "id": "p3",
+          "title": {
+            "en": "Preset 3",
+            "nl": "Voorkeuze 3",
+            "de": "Senderspeicher 3",
+            "fr": "Préréglage 3",
+            "it": "Preselezione 3",
+            "sv": "Förval 3",
+            "no": "Forhåndsvalg 3",
+            "es": "Presintonía 3",
+            "da": "Forvalg 3",
+            "ru": "Пресет 3",
+            "pl": "Pamięć 3",
+            "ko": "프리셋 3",
+            "ar": "الإعداد المسبق 3"
+          }
+        },
+        {
+          "id": "p4",
+          "title": {
+            "en": "Preset 4",
+            "nl": "Voorkeuze 4",
+            "de": "Senderspeicher 4",
+            "fr": "Préréglage 4",
+            "it": "Preselezione 4",
+            "sv": "Förval 4",
+            "no": "Forhåndsvalg 4",
+            "es": "Presintonía 4",
+            "da": "Forvalg 4",
+            "ru": "Пресет 4",
+            "pl": "Pamięć 4",
+            "ko": "프리셋 4",
+            "ar": "الإعداد المسبق 4"
+          }
+        },
+        {
+          "id": "p5",
+          "title": {
+            "en": "Preset 5",
+            "nl": "Voorkeuze 5",
+            "de": "Senderspeicher 5",
+            "fr": "Préréglage 5",
+            "it": "Preselezione 5",
+            "sv": "Förval 5",
+            "no": "Forhåndsvalg 5",
+            "es": "Presintonía 5",
+            "da": "Forvalg 5",
+            "ru": "Пресет 5",
+            "pl": "Pamięć 5",
+            "ko": "프리셋 5",
+            "ar": "الإعداد المسبق 5"
+          }
+        },
+        {
+          "id": "p6",
+          "title": {
+            "en": "Preset 6",
+            "nl": "Voorkeuze 6",
+            "de": "Senderspeicher 6",
+            "fr": "Préréglage 6",
+            "it": "Preselezione 6",
+            "sv": "Förval 6",
+            "no": "Forhåndsvalg 6",
+            "es": "Presintonía 6",
+            "da": "Forvalg 6",
+            "ru": "Пресет 6",
+            "pl": "Pamięć 6",
+            "ko": "프리셋 6",
+            "ar": "الإعداد المسبق 6"
+          }
+        }
+      ]
+    },
+    "onearz_service": {
+      "type": "enum",
+      "title": {
+        "en": "Streaming service",
+        "nl": "Streamingdienst",
+        "de": "Streamingdienst",
+        "fr": "Service de streaming",
+        "it": "Servizio di streaming",
+        "sv": "Streamingtjänst",
+        "no": "Strømmetjeneste",
+        "es": "Servicio de streaming",
+        "da": "Streamingtjeneste",
+        "ru": "Стриминговый сервис",
+        "pl": "Serwis streamingowy",
+        "ko": "스트리밍 서비스",
+        "ar": "خدمة البث"
+      },
+      "getable": true,
+      "setable": false,
+      "uiComponent": "sensor",
+      "icon": "/assets/service.svg",
+      "insights": false,
+      "values": [
+        {
+          "id": "tunein",
+          "title": {
+            "en": "TuneIn",
+            "nl": "TuneIn",
+            "de": "TuneIn",
+            "fr": "TuneIn",
+            "it": "TuneIn",
+            "sv": "TuneIn",
+            "no": "TuneIn",
+            "es": "TuneIn",
+            "da": "TuneIn",
+            "ru": "TuneIn",
+            "pl": "TuneIn",
+            "ko": "TuneIn",
+            "ar": "TuneIn"
+          }
+        },
+        {
+          "id": "iheartradio",
+          "title": {
+            "en": "iHeartRadio",
+            "nl": "iHeartRadio",
+            "de": "iHeartRadio",
+            "fr": "iHeartRadio",
+            "it": "iHeartRadio",
+            "sv": "iHeartRadio",
+            "no": "iHeartRadio",
+            "es": "iHeartRadio",
+            "da": "iHeartRadio",
+            "ru": "iHeartRadio",
+            "pl": "iHeartRadio",
+            "ko": "iHeartRadio",
+            "ar": "iHeartRadio"
+          }
+        },
+        {
+          "id": "spotify",
+          "title": {
+            "en": "Spotify",
+            "nl": "Spotify",
+            "de": "Spotify",
+            "fr": "Spotify",
+            "it": "Spotify",
+            "sv": "Spotify",
+            "no": "Spotify",
+            "es": "Spotify",
+            "da": "Spotify",
+            "ru": "Spotify",
+            "pl": "Spotify",
+            "ko": "Spotify",
+            "ar": "Spotify"
+          }
+        },
+        {
+          "id": "tidal",
+          "title": {
+            "en": "TIDAL",
+            "nl": "TIDAL",
+            "de": "TIDAL",
+            "fr": "TIDAL",
+            "it": "TIDAL",
+            "sv": "TIDAL",
+            "no": "TIDAL",
+            "es": "TIDAL",
+            "da": "TIDAL",
+            "ru": "TIDAL",
+            "pl": "TIDAL",
+            "ko": "TIDAL",
+            "ar": "TIDAL"
+          }
+        },
+        {
+          "id": "napster",
+          "title": {
+            "en": "Napster",
+            "nl": "Napster",
+            "de": "Napster",
+            "fr": "Napster",
+            "it": "Napster",
+            "sv": "Napster",
+            "no": "Napster",
+            "es": "Napster",
+            "da": "Napster",
+            "ru": "Napster",
+            "pl": "Napster",
+            "ko": "Napster",
+            "ar": "Napster"
+          }
+        },
+        {
+          "id": "alexa",
+          "title": {
+            "en": "Amazon Alexa",
+            "nl": "Amazon Alexa",
+            "de": "Amazon Alexa",
+            "fr": "Amazon Alexa",
+            "it": "Amazon Alexa",
+            "sv": "Amazon Alexa",
+            "no": "Amazon Alexa",
+            "es": "Amazon Alexa",
+            "da": "Amazon Alexa",
+            "ru": "Amazon Alexa",
+            "pl": "Amazon Alexa",
+            "ko": "Amazon Alexa",
+            "ar": "Amazon Alexa"
+          }
+        },
+        {
+          "id": "airplay",
+          "title": {
+            "en": "AirPlay",
+            "nl": "AirPlay",
+            "de": "AirPlay",
+            "fr": "AirPlay",
+            "it": "AirPlay",
+            "sv": "AirPlay",
+            "no": "AirPlay",
+            "es": "AirPlay",
+            "da": "AirPlay",
+            "ru": "AirPlay",
+            "pl": "AirPlay",
+            "ko": "AirPlay",
+            "ar": "AirPlay"
+          }
+        },
+        {
+          "id": "dlna",
+          "title": {
+            "en": "DLNA",
+            "nl": "DLNA",
+            "de": "DLNA",
+            "fr": "DLNA",
+            "it": "DLNA",
+            "sv": "DLNA",
+            "no": "DLNA",
+            "es": "DLNA",
+            "da": "DLNA",
+            "ru": "DLNA",
+            "pl": "DLNA",
+            "ko": "DLNA",
+            "ar": "DLNA"
+          }
+        },
+        {
+          "id": "stream",
+          "title": {
+            "en": "Internet radio",
+            "nl": "Internetradio",
+            "de": "Internetradio",
+            "fr": "Radio internet",
+            "it": "Radio internet",
+            "sv": "Internetradio",
+            "no": "Nettradio",
+            "es": "Radio por internet",
+            "da": "Netradio",
+            "ru": "Интернет-радио",
+            "pl": "Radio internetowe",
+            "ko": "인터넷 라디오",
+            "ar": "راديو الإنترنت"
+          }
+        },
+        {
+          "id": "other",
+          "title": {
+            "en": "Other",
+            "nl": "Andere",
+            "de": "Andere",
+            "fr": "Autre",
+            "it": "Altro",
+            "sv": "Annat",
+            "no": "Annet",
+            "es": "Otro",
+            "da": "Andet",
+            "ru": "Другое",
+            "pl": "Inne",
+            "ko": "기타",
+            "ar": "أخرى"
+          }
+        }
+      ]
+    },
+    "onearz_source": {
+      "type": "enum",
+      "title": {
+        "en": "Source",
+        "nl": "Bron",
+        "de": "Quelle",
+        "fr": "Source",
+        "it": "Sorgente",
+        "sv": "Källa",
+        "no": "Kilde",
+        "es": "Fuente",
+        "da": "Kilde",
+        "ru": "Источник",
+        "pl": "Źródło",
+        "ko": "소스",
+        "ar": "المصدر"
+      },
+      "getable": true,
+      "setable": true,
+      "uiComponent": "picker",
+      "icon": "/assets/source.svg",
+      "insights": false,
+      "values": [
+        {
+          "id": "network",
+          "title": {
+            "en": "Network / streaming",
+            "nl": "Netwerk / streaming",
+            "de": "Netzwerk / Streaming",
+            "fr": "Réseau / streaming",
+            "it": "Rete / streaming",
+            "sv": "Nätverk / streaming",
+            "no": "Nettverk / strømming",
+            "es": "Red / streaming",
+            "da": "Netværk / streaming",
+            "ru": "Сеть / стриминг",
+            "pl": "Sieć / streaming",
+            "ko": "네트워크 / 스트리밍",
+            "ar": "الشبكة / البث"
+          }
+        },
+        {
+          "id": "radio",
+          "title": {
+            "en": "FM radio",
+            "nl": "FM-radio",
+            "de": "UKW-Radio",
+            "fr": "Radio FM",
+            "it": "Radio FM",
+            "sv": "FM-radio",
+            "no": "FM-radio",
+            "es": "Radio FM",
+            "da": "FM-radio",
+            "ru": "FM-радио",
+            "pl": "Radio FM",
+            "ko": "FM 라디오",
+            "ar": "راديو FM"
+          }
+        },
+        {
+          "id": "bluetooth",
+          "title": {
+            "en": "Bluetooth",
+            "nl": "Bluetooth",
+            "de": "Bluetooth",
+            "fr": "Bluetooth",
+            "it": "Bluetooth",
+            "sv": "Bluetooth",
+            "no": "Bluetooth",
+            "es": "Bluetooth",
+            "da": "Bluetooth",
+            "ru": "Bluetooth",
+            "pl": "Bluetooth",
+            "ko": "Bluetooth",
+            "ar": "Bluetooth"
+          }
+        },
+        {
+          "id": "line_in",
+          "title": {
+            "en": "Line in",
+            "nl": "Line-in",
+            "de": "Line-In",
+            "fr": "Entrée ligne",
+            "it": "Ingresso linea",
+            "sv": "Linjeingång",
+            "no": "Linjeinngang",
+            "es": "Entrada de línea",
+            "da": "Linjeindgang",
+            "ru": "Линейный вход",
+            "pl": "Wejście liniowe",
+            "ko": "라인 입력",
+            "ar": "دخل الخط"
+          }
+        },
+        {
+          "id": "line_in2",
+          "title": {
+            "en": "Line in 2",
+            "nl": "Line-in 2",
+            "de": "Line-In 2",
+            "fr": "Entrée ligne 2",
+            "it": "Ingresso linea 2",
+            "sv": "Linjeingång 2",
+            "no": "Linjeinngang 2",
+            "es": "Entrada de línea 2",
+            "da": "Linjeindgang 2",
+            "ru": "Линейный вход 2",
+            "pl": "Wejście liniowe 2",
+            "ko": "라인 입력 2",
+            "ar": "دخل الخط 2"
+          }
+        },
+        {
+          "id": "optical",
+          "title": {
+            "en": "Optical",
+            "nl": "Optisch",
+            "de": "Optisch",
+            "fr": "Optique",
+            "it": "Ottico",
+            "sv": "Optisk",
+            "no": "Optisk",
+            "es": "Óptica",
+            "da": "Optisk",
+            "ru": "Оптический",
+            "pl": "Optyczne",
+            "ko": "광입력",
+            "ar": "بصري"
+          }
+        }
+      ]
+    }
+  }
+}

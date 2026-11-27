@@ -1,0 +1,233 @@
+{
+  "id": "be.lukdg.onearz",
+  "version": "2026.1125.0",
+  "compatibility": ">=12.3.0",
+  "sdk": 3,
+  "platforms": [
+    "local"
+  ],
+  "name": {
+    "en": "ON.EARZ",
+    "nl": "ON.EARZ",
+    "de": "ON.EARZ",
+    "fr": "ON.EARZ",
+    "it": "ON.EARZ",
+    "sv": "ON.EARZ",
+    "no": "ON.EARZ",
+    "es": "ON.EARZ",
+    "da": "ON.EARZ",
+    "ru": "ON.EARZ",
+    "pl": "ON.EARZ",
+    "ko": "ON.EARZ",
+    "ar": "ON.EARZ"
+  },
+  "description": {
+    "en": "Your soundbar, in tune with your home",
+    "nl": "Je soundbar, afgestemd op je huis",
+    "de": "Deine Soundbar, abgestimmt auf dein Zuhause",
+    "fr": "Votre barre de son, accordée à votre maison",
+    "it": "La tua soundbar, sintonizzata sulla tua casa",
+    "sv": "Din soundbar, i takt med ditt hem",
+    "no": "Lydplanken din, i takt med hjemmet ditt",
+    "es": "Tu barra de sonido, en sintonía con tu hogar",
+    "da": "Din soundbar, i takt med dit hjem",
+    "ru": "Ваш саундбар в гармонии с вашим домом",
+    "pl": "Twój soundbar zestrojony z Twoim domem",
+    "ko": "집과 함께 맞춰지는 사운드바",
+    "ar": "مكبر الصوت لديك، متناغم مع منزلك"
+  },
+  "category": [
+    "music"
+  ],
+  "permissions": [],
+  "brandColor": "#E8891A",
+  "images": {
+    "small": "/assets/images/small.png",
+    "large": "/assets/images/large.png",
+    "xlarge": "/assets/images/xlarge.png"
+  },
+  "author": {
+    "name": "Luk De Groote",
+    "email": "luk@lukdg.be"
+  },
+  "support": "https://github.com/LukDG/homey-onearz/issues",
+  "tags": {
+    "en": [
+      "on.earz",
+      "onearz",
+      "lounge play",
+      "linkplay",
+      "soundbar",
+      "wifi speaker",
+      "fm radio",
+      "tunein",
+      "spotify"
+    ],
+    "nl": [
+      "on.earz",
+      "onearz",
+      "lounge play",
+      "linkplay",
+      "soundbar",
+      "wifi-speaker",
+      "fm-radio",
+      "tunein",
+      "spotify"
+    ],
+    "de": [
+      "on.earz",
+      "onearz",
+      "lounge play",
+      "linkplay",
+      "soundbar",
+      "WLAN-Lautsprecher",
+      "UKW-Radio",
+      "tunein",
+      "spotify"
+    ],
+    "fr": [
+      "on.earz",
+      "onearz",
+      "lounge play",
+      "linkplay",
+      "soundbar",
+      "enceinte wifi",
+      "radio fm",
+      "tunein",
+      "spotify"
+    ],
+    "it": [
+      "on.earz",
+      "onearz",
+      "lounge play",
+      "linkplay",
+      "soundbar",
+      "altoparlante wifi",
+      "radio fm",
+      "tunein",
+      "spotify"
+    ],
+    "sv": [
+      "on.earz",
+      "onearz",
+      "lounge play",
+      "linkplay",
+      "soundbar",
+      "wifi-högtalare",
+      "fm-radio",
+      "tunein",
+      "spotify"
+    ],
+    "no": [
+      "on.earz",
+      "onearz",
+      "lounge play",
+      "linkplay",
+      "soundbar",
+      "wifi-høyttaler",
+      "fm-radio",
+      "tunein",
+      "spotify"
+    ],
+    "es": [
+      "on.earz",
+      "onearz",
+      "lounge play",
+      "linkplay",
+      "soundbar",
+      "altavoz wifi",
+      "radio fm",
+      "tunein",
+      "spotify"
+    ],
+    "da": [
+      "on.earz",
+      "onearz",
+      "lounge play",
+      "linkplay",
+      "soundbar",
+      "wifi-højttaler",
+      "fm-radio",
+      "tunein",
+      "spotify"
+    ],
+    "ru": [
+      "on.earz",
+      "onearz",
+      "lounge play",
+      "linkplay",
+      "soundbar",
+      "wifi-колонка",
+      "fm-радио",
+      "tunein",
+      "spotify"
+    ],
+    "pl": [
+      "on.earz",
+      "onearz",
+      "lounge play",
+      "linkplay",
+      "soundbar",
+      "głośnik wifi",
+      "radio fm",
+      "tunein",
+      "spotify"
+    ],
+    "ko": [
+      "on.earz",
+      "onearz",
+      "lounge play",
+      "linkplay",
+      "soundbar",
+      "와이파이 스피커",
+      "fm 라디오",
+      "tunein",
+      "spotify"
+    ],
+    "ar": [
+      "on.earz",
+      "onearz",
+      "lounge play",
+      "linkplay",
+      "soundbar",
+      "مكبر صوت واي فاي",
+      "راديو fm",
+      "tunein",
+      "spotify"
+    ]
+  },
+  "api": {
+    "getStatus": {
+      "method": "GET",
+      "path": "/status"
+    },
+    "getFavorites": {
+      "method": "GET",
+      "path": "/favorites"
+    },
+    "addFavorite": {
+      "method": "POST",
+      "path": "/favorites"
+    },
+    "updateFavorite": {
+      "method": "PUT",
+      "path": "/favorites/:id"
+    },
+    "removeFavorite": {
+      "method": "DELETE",
+      "path": "/favorites/:id"
+    },
+    "searchStations": {
+      "method": "GET",
+      "path": "/stations"
+    },
+    "getLog": {
+      "method": "GET",
+      "path": "/log"
+    },
+    "clearLog": {
+      "method": "DELETE",
+      "path": "/log"
+    }
+  }
+}

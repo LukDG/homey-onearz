@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <script type="text/javascript" src="/homey.js" data-origin="settings"></script>
+  <style>
+    #log {
+      font-family: ui-monospace, Menlo, Consolas, monospace;
+      font-size: 11px;
+      line-height: 1.4;
+      white-space: pre-wrap;
+      word-break: break-word;
+      background: rgba(127, 127, 127, .08);
+      border-radius: 8px;
+      padding: 10px;
+      max-height: 60vh;
+      overflow: auto;
+      margin: 0;
+    }
+    #log .ERROR { color: #e53935; }
+    .buttons { display: flex; gap: 8px; margin: 12px 0; }
+    .buttons button { flex: 1; }
+    #size { font-size: 12px; opacity: .7; margin-bottom: 8px; }
+    .card { border-radius: 10px; background: rgba(127, 127, 127, .08); padding: 10px 12px; margin-bottom: 8px; }
+    .card h3 { margin: 0 0 4px; font-size: 15px; display: flex; align-items: center; gap: 6px; }
+    .card .dot { width: 8px; height: 8px; border-radius: 50%; background: #9e9e9e; display: inline-block; }
+    .card .dot.on { background: #34c759; }
+    .card table { font-size: 13px; border-collapse: collapse; }
+    .card td { padding: 1px 10px 1px 0; vertical-align: top; }
+    .card td:first-child { opacity: .65; white-space: nowrap; }
+    .lcd { font-family: ui-monospace, Menlo, Consolas, monospace; color: #f29a1f; background: #111; border-radius: 4px; padding: 1px 6px; font-size: 11px; text-transform: uppercase; }
+    #logHeader, #favHeader { margin-top: 24px; }
+    .fav { display: flex; align-items: center; gap: 8px; padding: 6px 0; border-bottom: 1px solid rgba(127, 127, 127, .2); }
+    .fav img, .fav .ph { width: 32px; height: 32px; border-radius: 6px; object-fit: cover; background: rgba(127, 127, 127, .15); flex: none; }
+    .fav .txt { flex: 1; min-width: 0; }
+    .fav .n { font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .fav .d { font-size: 12px; opacity: .65; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .fav button { flex: none; }
+    .tiny { padding: 4px 8px !important; min-width: 0 !important; font-size: 12px !important; }
+    .searchrow { display: flex; gap: 8px; align-items: center; margin: 8px 0; }
+    .searchrow input[type=text] { flex: 1; }
+    .credit { font-size: 11px; opacity: .6; margin-top: 8px; }
+  </style>
+</head>
+<body>
+  <header class="homey-header">
+    <h1 class="homey-title" data-i18n="settings.status_title"></h1>
+    <p class="homey-subtitle" data-i18n="settings.status_intro"></p>
+  </header>
+  <div id="speakers"></div>
+  <button id="refreshStatus" class="homey-button-secondary-shadow" data-i18n="settings.refresh"></button>
+
+  <header class="homey-header" id="favHeader">
+    <h1 class="homey-title" data-i18n="settings.favorites_title"></h1>
+    <p class="homey-subtitle" data-i18n="settings.favorites_intro"></p>
+  </header>
+  <div id="favList"></div>
+  <div class="searchrow">
+    <input id="favQuery" class="homey-form-input" type="text" />
+    <button id="favSearch" class="homey-button-primary-shadow tiny" data-i18n="settings.search"></button>
+  </div>
+  <label class="homey-form-checkbox">
+    <input class="homey-form-checkbox-input" id="favAll" type="checkbox" />
+    <span class="homey-form-checkbox-checkmark"></span>
+    <span class="homey-form-checkbox-text" data-i18n="settings.all_countries"></span>
+  </label>
+  <div id="favResults"></div>
+  <p class="credit" data-i18n="settings.source_rb"></p>
+
+  <header class="homey-header" id="logHeader">
+    <h1 class="homey-title" data-i18n="settings.title"></h1>
+    <p class="homey-subtitle" data-i18n="settings.intro"></p>
+  </header>
+
+  <fieldset class="homey-form-fieldset">
+    <label class="homey-form-checkbox">
+      <input class="homey-form-checkbox-input" id="enabled" type="checkbox" />
+      <span class="homey-form-checkbox-checkmark"></span>
+      <span class="homey-form-checkbox-text" data-i18n="settings.enabled"></span>
+    </label>
+  </fieldset>
+
+  <div class="buttons">
+    <button id="refresh" class="homey-button-secondary-shadow" data-i18n="settings.refresh"></button>
+    <button id="copy" class="homey-button-secondary-shadow" data-i18n="settings.copy"></button>
+    <button id="clear" class="homey-button-danger-shadow" data-i18n="settings.clear"></button>
+  </div>
+
+  <div id="size"></div>
+  <pre id="log"></pre>
+
+  <script type="text/javascript">
+    function onHomeyReady(Homey) {
+      var logEl = document.getElementById('log');
+      var sizeEl = document.getElementById('size');
+      var enabledEl = document.getElementById('enabled');
+      var lastText = '';
+
+      function kb(bytes) { return Math.round(bytes / 1024) + ' kB'; }
+
+      function render(res) {
+        lastText = res.text || '';
+        enabledEl.checked = res.enabled;
+        sizeEl.textContent = Homey.__('settings.size', { size: kb(res.size), max: kb(res.maxSize) });
+        logEl.innerHTML = '';
+        if (!lastText.trim()) {
+          logEl.textContent = Homey.__('settings.empty');
+          return;
+        }
+        lastText.trim().split('\n').forEach(function (line) {
+          var div = document.createElement('div');
+          if (line.indexOf(' ERROR ') !== -1) div.className = 'ERROR';
+          div.textContent = line;
+          logEl.appendChild(div);
+        });
+        logEl.scrollTop = logEl.scrollHeight;
+      }
+
+      function load() {
+        Homey.api('GET', '/log', null, function (err, res) {
+          if (err) return Homey.alert(err.message || String(err));
+          render(res);
+        });
+      }
+
+      enabledEl.addEventListener('change', function () {
+        Homey.set('logEnabled', enabledEl.checked, function (err) {
+          if (err) Homey.alert(err.message || String(err));
+        });
+      });
+
+      document.getElementById('refresh').addEventListener('click', load);
+
+      document.getElementById('copy').addEventListener('click', function () {
+        var btn = this;
+        var done = function () {
+          btn.textContent = Homey.__('settings.copied');
+          setTimeout(function () { btn.textContent = Homey.__('settings.copy'); }, 1500);
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(lastText).then(done).catch(function () {});
+        } else {
+          var range = document.createRange();
+          range.selectNodeContents(logEl);
+          var sel = window.getSelection();
+          sel.removeAllRanges();
+          sel.addRange(range);
+          document.execCommand('copy');
+          done();
+        }
+      });
+
+      document.getElementById('clear').addEventListener('click', function () {
+        Homey.confirm(Homey.__('settings.confirm_clear'), 'warning', function (err, yes) {
+          if (err || !yes) return;
+          Homey.api('DELETE', '/log', null, function (err2) {
+            if (err2) return Homey.alert(err2.message || String(err2));
+            load();
+          });
+        });
+      });
+
+      function row(table, label, value) {
+        if (value === null || value === undefined || value === '') return;
+        var tr = document.createElement('tr');
+        var a = document.createElement('td');
+        var b = document.createElement('td');
+        a.textContent = label;
+        if (value instanceof Node) b.appendChild(value); else b.textContent = value;
+        tr.appendChild(a);
+        tr.appendChild(b);
+        table.appendChild(tr);
+      }
+
+      function loadStatus() {
+        Homey.api('GET', '/status', null, function (err, list) {
+          var box = document.getElementById('speakers');
+          box.innerHTML = '';
+          if (err) { box.textContent = err.message || String(err); return; }
+          if (!list || !list.length) { box.textContent = Homey.__('settings.none'); return; }
+          list.forEach(function (s) {
+            var card = document.createElement('div');
+            card.className = 'card';
+            var h = document.createElement('h3');
+            var dot = document.createElement('span');
+            dot.className = 'dot' + (s.available ? ' on' : '');
+            h.appendChild(dot);
+            h.appendChild(document.createTextNode(s.name));
+            card.appendChild(h);
+            var table = document.createElement('table');
+            row(table, 'IP', s.ip + ' – ' + Homey.__(s.available ? 'settings.online' : 'settings.offline'));
+            if (s.available) {
+              var lcd = document.createElement('span');
+              lcd.className = 'lcd';
+              lcd.textContent = s.serviceName ? s.sourceName + ' · ' + s.serviceName : (s.sourceName || '--');
+              row(table, Homey.__('settings.source'), lcd);
+              row(table, Homey.__('settings.playing'), [s.track, s.artist].filter(Boolean).join(' – '));
+              row(table, Homey.__('settings.volume'), typeof s.volume === 'number' ? Math.round(s.volume * 100) + '%' + (s.mute ? ' (mute)' : '') : '');
+            }
+            row(table, 'Firmware', [s.project, s.firmware].filter(Boolean).join(' '));
+            row(table, Homey.__('settings.updated'), s.lastSeen ? new Date(s.lastSeen).toLocaleString() : '');
+            card.appendChild(table);
+            box.appendChild(card);
+          });
+        });
+      }
+
+      function icon(url) {
+        var el;
+        if (/^https:\/\//i.test(url || '')) {
+          el = document.createElement('img');
+          el.src = url;
+          el.onerror = function () { el.style.visibility = 'hidden'; };
+        } else {
+          el = document.createElement('div');
+          el.className = 'ph';
+        }
+        return el;
+      }
+
+      function btn(label, cls, fn) {
+        var b = document.createElement('button');
+        b.className = (cls || 'homey-button-secondary-shadow') + ' tiny';
+        b.textContent = label;
+        b.addEventListener('click', fn);
+        return b;
+      }
+
+      function favRow(name, detail, favicon, buttons) {
+        var row = document.createElement('div');
+        row.className = 'fav';
+        row.appendChild(icon(favicon));
+        var txt = document.createElement('div');
+        txt.className = 'txt';
+        txt.innerHTML = '<div class="n"></div><div class="d"></div>';
+        txt.firstChild.textContent = name;
+        txt.lastChild.textContent = detail;
+        row.appendChild(txt);
+        buttons.forEach(function (b) { row.appendChild(b); });
+        return row;
+      }
+
+      function loadFavorites() {
+        Homey.api('GET', '/favorites', null, function (err, list) {
+          var box = document.getElementById('favList');
+          box.innerHTML = '';
+          if (err) { box.textContent = err.message || String(err); return; }
+          if (!list.length) { box.textContent = Homey.__('favorite.none'); return; }
+          list.forEach(function (f, i) {
+            var up = btn('\u2191', null, function () { Homey.api('PUT', '/favorites/' + f.id, { move: -1 }, loadFavorites); });
+            up.disabled = i === 0;
+            var down = btn('\u2193', null, function () { Homey.api('PUT', '/favorites/' + f.id, { move: 1 }, loadFavorites); });
+            down.disabled = i === list.length - 1;
+            var ren = btn(Homey.__('settings.rename'), null, function () {
+              var name = prompt(Homey.__('settings.rename'), f.name);
+              if (name) Homey.api('PUT', '/favorites/' + f.id, { name: name }, loadFavorites);
+            });
+            var del = btn(Homey.__('settings.remove'), 'homey-button-danger-shadow', function () {
+              Homey.confirm(Homey.__('settings.remove') + ': ' + f.name + '?', null, function (e, ok) {
+                if (ok) Homey.api('DELETE', '/favorites/' + f.id, null, loadFavorites);
+              });
+            });
+            box.appendChild(favRow(f.name, f.url, f.favicon, [up, down, ren, del]));
+          });
+        });
+      }
+
+      function searchStations() {
+        var q = document.getElementById('favQuery').value.trim();
+        var all = document.getElementById('favAll').checked;
+        var box = document.getElementById('favResults');
+        box.textContent = '...';
+        Homey.api('GET', '/stations?q=' + encodeURIComponent(q) + (all ? '&country=all' : ''), null, function (err, list) {
+          box.innerHTML = '';
+          if (err) { box.textContent = err.message || String(err); return; }
+          if (!list.length) { box.textContent = Homey.__('widget.no_results'); return; }
+          list.forEach(function (st) {
+            var add = btn('+ ' + Homey.__('widget.add'), 'homey-button-primary-shadow', function () {
+              Homey.api('POST', '/favorites', st, function (e) {
+                if (e) return Homey.alert(e.message || String(e));
+                add.textContent = Homey.__('settings.added');
+                add.disabled = true;
+                loadFavorites();
+              });
+            });
+            var detail = [st.country, st.codec, st.bitrate ? st.bitrate + ' kbps' : '', (st.tags || []).join(', ')].filter(Boolean).join(' \u00b7 ');
+            box.appendChild(favRow(st.name, detail, st.favicon, [add]));
+          });
+        });
+      }
+
+      document.getElementById('favQuery').placeholder = Homey.__('widget.search');
+      document.getElementById('favSearch').addEventListener('click', searchStations);
+      document.getElementById('favQuery').addEventListener('keydown', function (e) { if (e.key === 'Enter') searchStations(); });
+      loadFavorites();
+
+      document.getElementById('refreshStatus').addEventListener('click', loadStatus);
+      loadStatus();
+      setInterval(loadStatus, 5000);
+      load();
+      Homey.ready();
+    }
+  </script>
+</body>
+</html>

@@ -65,6 +65,9 @@
     "search": "Найти",
     "all_countries": "Все страны",
     "remove": "Удалить",
+    "service": "Стриминговый сервис",
+    "move_up": "Вверх",
+    "move_down": "Вниз",
     "rename": "Переименовать",
     "added": "Добавлено",
     "source_rb": "Данные станций: Radio Browser (radio-browser.info), открытая база сообщества."

@@ -65,6 +65,9 @@
     "search": "Suchen",
     "all_countries": "Alle Länder",
     "remove": "Entfernen",
+    "service": "Streamingdienst",
+    "move_up": "Nach oben",
+    "move_down": "Nach unten",
     "rename": "Umbenennen",
     "added": "Hinzugefügt",
     "source_rb": "Senderdaten: Radio Browser (radio-browser.info), eine offene Community-Datenbank."

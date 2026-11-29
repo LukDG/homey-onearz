@@ -65,6 +65,9 @@
     "search": "Buscar",
     "all_countries": "Todos los países",
     "remove": "Quitar",
+    "service": "Servicio de streaming",
+    "move_up": "Subir",
+    "move_down": "Bajar",
     "rename": "Renombrar",
     "added": "Añadido",
     "source_rb": "Datos de emisoras: Radio Browser (radio-browser.info), una base de datos comunitaria abierta."

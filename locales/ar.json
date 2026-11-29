@@ -65,6 +65,9 @@
     "search": "بحث",
     "all_countries": "كل البلدان",
     "remove": "حذف",
+    "service": "خدمة البث",
+    "move_up": "نقل لأعلى",
+    "move_down": "نقل لأسفل",
     "rename": "إعادة التسمية",
     "added": "تمت الإضافة",
     "source_rb": "بيانات المحطات: Radio Browser (radio-browser.info)، قاعدة بيانات مجتمعية مفتوحة."

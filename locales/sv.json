@@ -65,6 +65,9 @@
     "search": "Sök",
     "all_countries": "Alla länder",
     "remove": "Ta bort",
+    "service": "Streamingtjänst",
+    "move_up": "Flytta upp",
+    "move_down": "Flytta ned",
     "rename": "Byt namn",
     "added": "Tillagd",
     "source_rb": "Stationsdata: Radio Browser (radio-browser.info), en öppen gemenskapsdatabas."

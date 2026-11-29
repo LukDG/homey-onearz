@@ -65,6 +65,9 @@
     "search": "Szukaj",
     "all_countries": "Wszystkie kraje",
     "remove": "Usuń",
+    "service": "Serwis streamingowy",
+    "move_up": "W górę",
+    "move_down": "W dół",
     "rename": "Zmień nazwę",
     "added": "Dodano",
     "source_rb": "Dane stacji: Radio Browser (radio-browser.info), otwarta baza społeczności."

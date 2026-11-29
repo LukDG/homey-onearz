@@ -65,6 +65,9 @@
     "search": "Search",
     "all_countries": "All countries",
     "remove": "Remove",
+    "service": "Streaming service",
+    "move_up": "Move up",
+    "move_down": "Move down",
     "rename": "Rename",
     "added": "Added",
     "source_rb": "Station data: Radio Browser (radio-browser.info), an open community database."

@@ -65,6 +65,9 @@
     "search": "Søg",
     "all_countries": "Alle lande",
     "remove": "Fjern",
+    "service": "Streamingtjeneste",
+    "move_up": "Flyt op",
+    "move_down": "Flyt ned",
     "rename": "Omdøb",
     "added": "Tilføjet",
     "source_rb": "Stationsdata: Radio Browser (radio-browser.info), en åben fællesskabsdatabase."

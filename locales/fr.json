@@ -65,6 +65,9 @@
     "search": "Chercher",
     "all_countries": "Tous les pays",
     "remove": "Supprimer",
+    "service": "Service de streaming",
+    "move_up": "Monter",
+    "move_down": "Descendre",
     "rename": "Renommer",
     "added": "Ajouté",
     "source_rb": "Données des stations : Radio Browser (radio-browser.info), une base communautaire ouverte."

@@ -65,6 +65,9 @@
     "search": "Søk",
     "all_countries": "Alle land",
     "remove": "Fjern",
+    "service": "Strømmetjeneste",
+    "move_up": "Flytt opp",
+    "move_down": "Flytt ned",
     "rename": "Gi nytt navn",
     "added": "Lagt til",
     "source_rb": "Stasjonsdata: Radio Browser (radio-browser.info), en åpen fellesskapsdatabase."

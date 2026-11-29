@@ -29,7 +29,15 @@
     .card td { padding: 1px 10px 1px 0; vertical-align: top; }
     .card td:first-child { opacity: .65; white-space: nowrap; }
     .lcd { font-family: ui-monospace, Menlo, Consolas, monospace; color: #f29a1f; background: #111; border-radius: 4px; padding: 1px 6px; font-size: 11px; text-transform: uppercase; }
-    #logHeader, #favHeader { margin-top: 24px; }
+    .tabs { display: flex; gap: 4px; position: sticky; top: 0; z-index: 2; margin: 0 0 12px;
+      padding: 4px; border-radius: 12px; background: var(--homey-background-color, #fff);
+      box-shadow: 0 0 0 1px rgba(127, 127, 127, .2) inset; }
+    .tabs button { flex: 1; border: 0; background: transparent; color: inherit; font: inherit; font-weight: 600;
+      padding: 8px 6px; border-radius: 9px; cursor: pointer; opacity: .65; }
+    .tabs button.active { background: rgba(242, 154, 31, .18); color: #c2700a; opacity: 1; }
+    .tab { display: none; }
+    .tab .homey-title { display: none; } /* the tab already shows the title */
+    .tab.active { display: block; }
     .fav { display: flex; align-items: center; gap: 8px; padding: 6px 0; border-bottom: 1px solid rgba(127, 127, 127, .2); }
     .fav img, .fav .ph { width: 32px; height: 32px; border-radius: 6px; object-fit: cover; background: rgba(127, 127, 127, .15); flex: none; }
     .fav .txt { flex: 1; min-width: 0; }
@@ -43,6 +51,13 @@
   </style>
 </head>
 <body>
+  <nav class="tabs" role="tablist">
+    <button type="button" data-tab="speakers" role="tab" data-i18n="settings.status_title"></button>
+    <button type="button" data-tab="favorites" role="tab" data-i18n="settings.favorites_title"></button>
+    <button type="button" data-tab="log" role="tab" data-i18n="settings.title"></button>
+  </nav>
+
+  <section class="tab" id="tab-speakers">
   <header class="homey-header">
     <h1 class="homey-title" data-i18n="settings.status_title"></h1>
     <p class="homey-subtitle" data-i18n="settings.status_intro"></p>
@@ -50,6 +65,9 @@
   <div id="speakers"></div>
   <button id="refreshStatus" class="homey-button-secondary-shadow" data-i18n="settings.refresh"></button>
 
+  </section>
+
+  <section class="tab" id="tab-favorites">
   <header class="homey-header" id="favHeader">
     <h1 class="homey-title" data-i18n="settings.favorites_title"></h1>
     <p class="homey-subtitle" data-i18n="settings.favorites_intro"></p>
@@ -67,6 +85,9 @@
   <div id="favResults"></div>
   <p class="credit" data-i18n="settings.source_rb"></p>
 
+  </section>
+
+  <section class="tab" id="tab-log">
   <header class="homey-header" id="logHeader">
     <h1 class="homey-title" data-i18n="settings.title"></h1>
     <p class="homey-subtitle" data-i18n="settings.intro"></p>
@@ -88,6 +109,7 @@
 
   <div id="size"></div>
   <pre id="log"></pre>
+  </section>
 
   <script type="text/javascript">
     function onHomeyReady(Homey) {
@@ -292,12 +314,35 @@
       document.getElementById('favQuery').placeholder = Homey.__('widget.search');
       document.getElementById('favSearch').addEventListener('click', searchStations);
       document.getElementById('favQuery').addEventListener('keydown', function (e) { if (e.key === 'Enter') searchStations(); });
-      loadFavorites();
 
       document.getElementById('refreshStatus').addEventListener('click', loadStatus);
-      loadStatus();
-      setInterval(loadStatus, 5000);
-      load();
+      var current = 'speakers';
+      function showTab(name) {
+        if (!document.getElementById('tab-' + name)) name = 'speakers';
+        current = name;
+        document.querySelectorAll('.tabs button').forEach(function (b) {
+          var on = b.getAttribute('data-tab') === name;
+          b.classList.toggle('active', on);
+          b.setAttribute('aria-selected', on ? 'true' : 'false');
+        });
+        document.querySelectorAll('.tab').forEach(function (t) {
+          t.classList.toggle('active', t.id === 'tab-' + name);
+        });
+        try { localStorage.setItem('onearz.settingsTab', name); } catch (e) { /* not available */ }
+        if (name === 'speakers') loadStatus();
+        if (name === 'favorites') loadFavorites();
+        if (name === 'log') load();
+        window.scrollTo(0, 0);
+      }
+      document.querySelectorAll('.tabs button').forEach(function (b) {
+        b.addEventListener('click', function () { showTab(b.getAttribute('data-tab')); });
+      });
+      var saved = null;
+      try { saved = localStorage.getItem('onearz.settingsTab'); } catch (e) { /* not available */ }
+
+      // the speaker status refreshes only while its tab is open
+      setInterval(function () { if (current === 'speakers') loadStatus(); }, 5000);
+      showTab(saved || 'speakers');
       Homey.ready();
     }
   </script>
